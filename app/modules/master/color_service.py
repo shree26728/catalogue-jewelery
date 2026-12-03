@@ -1,10 +1,11 @@
 
+from fastapi import HTTPException
 from sqlalchemy import select
-from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
-from fastapi import HTTPException, status
+from sqlalchemy.orm import Session
 
 from app.modules.master.master import Color
+
 from app.modules.master.color_schema import (
     ColorCreate,
     ColorUpdate,
@@ -12,118 +13,193 @@ from app.modules.master.color_schema import (
 )
 
 
-def create_color(db: Session, data: ColorCreate):
-    code = data.code.strip().upper()
-    name = data.name.strip()
+# --------------------------------------------------
+# CREATE COLOR
+# --------------------------------------------------
 
-    if not code or not name:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Color code and name cannot be empty.",
-        )
-
-    existing = db.scalar(
-        select(Color).where(Color.code == code)
-    )
-
-    if existing:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Color code already exists.",
-        )
-
-    color = Color(
-        code=code,
-        name=name,
-        is_active=data.is_active,
-    )
-
+def create_color(
+    db: Session,
+    data: ColorCreate,
+):
     try:
+        code = data.code.strip().upper()
+        name = data.name.strip()
+
+        if not code or not name:
+            raise HTTPException(
+                status_code=422,
+                detail="Color code and name cannot be empty.",
+            )
+
+        existing = db.scalar(
+            select(Color).where(Color.code == code)
+        )
+
+        if existing:
+            raise HTTPException(
+                status_code=409,
+                detail="Color code already exists.",
+            )
+
+        color = Color(
+            code=code,
+            name=name,
+            is_active=data.is_active,
+        )
+
         db.add(color)
         db.commit()
         db.refresh(color)
+
         return color
+
+    except HTTPException:
+        db.rollback()
+        raise
 
     except IntegrityError:
         db.rollback()
         raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
+            status_code=409,
             detail="Color code already exists or violates a database constraint.",
         )
 
 
-def get_colors(db: Session, active_only: bool = False):
-    query = select(Color)
+# --------------------------------------------------
+# GET ALL COLORS
+# --------------------------------------------------
+
+def get_colors(
+    db: Session,
+    active_only: bool = True,
+):
+    statement = select(Color)
 
     if active_only:
-        query = query.where(Color.is_active.is_(True))
+        statement = statement.where(
+            Color.is_active.is_(True)
+        )
 
-    return db.scalars(query.order_by(Color.id)).all()
+    statement = statement.order_by(Color.id)
+
+    return db.scalars(statement).all()
 
 
-def get_color(db: Session, color_id: int):
+# --------------------------------------------------
+# GET COLOR BY ID
+# --------------------------------------------------
+
+def get_color(
+    db: Session,
+    color_id: int,
+):
     color = db.get(Color, color_id)
 
-    if not color:
+    if color is None:
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
+            status_code=404,
             detail="Color not found.",
         )
 
     return color
 
 
-def update_color(db: Session, color_id: int, data: ColorUpdate):
-    color = get_color(db, color_id)
+# --------------------------------------------------
+# UPDATE COLOR
+# --------------------------------------------------
 
-    code = data.code.strip().upper()
-    name = data.name.strip()
-
-    if not code or not name:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Color code and name cannot be empty.",
-        )
-
-    existing = db.scalar(
-        select(Color).where(
-            Color.code == code,
-            Color.id != color_id,
-        )
-    )
-
-    if existing:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Color code already exists.",
-        )
-
-    color.code = code
-    color.name = name
-
+def update_color(
+    db: Session,
+    color_id: int,
+    data: ColorUpdate,
+):
     try:
+        color = db.scalar(
+            select(Color)
+            .where(Color.id == color_id)
+            .with_for_update()
+        )
+
+        if color is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Color not found.",
+            )
+
+        code = data.code.strip().upper()
+        name = data.name.strip()
+
+        if not code or not name:
+            raise HTTPException(
+                status_code=422,
+                detail="Color code and name cannot be empty.",
+            )
+
+        existing = db.scalar(
+            select(Color).where(
+                Color.code == code,
+                Color.id != color_id,
+            )
+        )
+
+        if existing:
+            raise HTTPException(
+                status_code=409,
+                detail="Color code already exists.",
+            )
+
+        color.code = code
+        color.name = name
+
         db.commit()
         db.refresh(color)
+
         return color
+
+    except HTTPException:
+        db.rollback()
+        raise
 
     except IntegrityError:
         db.rollback()
         raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
+            status_code=409,
             detail="Color update violates a database constraint.",
         )
 
+
+# --------------------------------------------------
+# ACTIVATE / DEACTIVATE COLOR
+# --------------------------------------------------
 
 def update_color_status(
     db: Session,
     color_id: int,
     data: ColorStatusUpdate,
 ):
-    color = get_color(db, color_id)
+    try:
+        color = db.scalar(
+            select(Color)
+            .where(Color.id == color_id)
+            .with_for_update()
+        )
 
-    color.is_active = data.is_active
+        if color is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Color not found.",
+            )
 
-    db.commit()
-    db.refresh(color)
+        color.is_active = data.is_active
 
-    return color
+        db.commit()
+        db.refresh(color)
+
+        return color
+
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=400,
+            detail="Unable to update color status.",
+        )

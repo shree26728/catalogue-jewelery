@@ -22,13 +22,18 @@ PRODUCT_COLUMNS = [
     "Default_Carat_Code", "Default_Color_Code",
     "Default_Size_Code", "Default_Style_Code",
     "Default_Gross_Weight", "Default_Net_Weight",
-    "Wastage", "Keywords", "Is_Active"
+    "Wastage","Is_Active"
 ]
 
 VARIANT_COLUMNS = [
     "Product_ID", "Carat_Code", "Color_Code",
     "Size_Code", "Style_Code",
     "Gross_Weight", "Net_Weight"
+]
+
+KEYWORD_COLUMNS = [
+    "Product_ID",
+    "Keyword"
 ]
 
 
@@ -219,7 +224,7 @@ def add_all_dropdowns(workbook):
     )
     active_validation.showErrorMessage = True
     products_ws.add_data_validation(active_validation)
-    active_validation.add("S2:S1001")
+    active_validation.add("R2:R1001")
 
 
 def create_product_template(db):
@@ -233,6 +238,8 @@ def create_product_template(db):
     # Variants worksheet.
     variants_ws = workbook.create_sheet("Variants")
     variants_ws.append(VARIANT_COLUMNS)
+    keywords_ws = workbook.create_sheet("Keywords")
+    keywords_ws.append(KEYWORD_COLUMNS)
 
     # Fetch active master codes from database.
     master_data = fetch_master_codes(db)
@@ -246,9 +253,10 @@ def create_product_template(db):
     # Style visible worksheets.
     style_worksheet(products_ws)
     style_worksheet(variants_ws)
+    style_worksheet(keywords_ws)
 
     # Text formatting.
-    for ws in [products_ws, variants_ws]:
+    for ws in [products_ws, variants_ws, keywords_ws]:
         for row in range(2, 1002):
             for column in range(1, ws.max_column + 1):
                 ws.cell(

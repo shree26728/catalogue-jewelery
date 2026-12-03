@@ -1,6 +1,4 @@
 
-from decimal import Decimal
-
 from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -87,123 +85,214 @@ def validate_master_records(db: Session, data: ProductCreate):
         if record is None:
             raise HTTPException(
                 status_code=404,
-                detail=f"{field_name} {record_id} does not exist"
+                detail=f"{field_name} {record_id} does not exist",
             )
 
         if not record.is_active:
             raise HTTPException(
                 status_code=400,
-                detail=f"{field_name} {record_id} is inactive"
+                detail=f"{field_name} {record_id} is inactive",
             )
 
-    # Validate category and subcategory relationship
     subcategory = db.get(Subcategory, data.subcategory_id)
 
     if subcategory.category_id != data.category_id:
         raise HTTPException(
             status_code=400,
-            detail="Selected subcategory does not belong to the selected category"
+            detail="Selected subcategory does not belong to the selected category",
         )
 
-    # Validate collection and subcollection relationship
     subcollection = db.get(
         Subcollection,
-        data.subcollection_id
+        data.subcollection_id,
     )
 
     if subcollection.collection_id != data.collection_id:
         raise HTTPException(
             status_code=400,
-            detail="Selected subcollection does not belong to the selected collection"
+            detail="Selected subcollection does not belong to the selected collection",
         )
 
 
 # --------------------------------------------------
-# VALIDATE CATEGORY ATTRIBUTE CONFIGURATION
+# GET CATEGORY ATTRIBUTE CONFIGURATION
 # --------------------------------------------------
 
-def validate_category_attributes(db: Session, data: ProductCreate):
+def get_category_attribute_configurations(
+    db: Session,
+    category_id: int,
+):
 
     configurations = db.scalars(
         select(CategoryAttributeConfig).where(
-            CategoryAttributeConfig.category_id == data.category_id
+            CategoryAttributeConfig.category_id == category_id
         )
     ).all()
 
-    config_map = {
+    # Only active configurations are applicable.
+    return {
         config.attribute_name: config
         for config in configurations
+        if config.is_active
     }
+
+
+# --------------------------------------------------
+# VALIDATE PRODUCT DEFAULT ATTRIBUTES
+# --------------------------------------------------
+
+def validate_product_default_attributes(
+    db: Session,
+    data: ProductCreate,
+    config_map: dict,
+):
 
     for attribute_name, fields in ATTRIBUTE_FIELDS.items():
 
         config = config_map.get(attribute_name)
 
-        if config is None or not config.is_active:
-            raise HTTPException(
-                status_code=400,
-                detail=f"{attribute_name} configuration is missing or inactive for this category"
-            )
-
         default_value = getattr(
             data,
-            fields["default_field"]
+            fields["default_field"],
         )
 
-        # Product default applicability validation
+        # Missing or inactive configuration means
+        # the attribute is not applicable.
+        if config is None:
+
+            if default_value is not None:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"{attribute_name} is not applicable for this category",
+                )
+
+            continue
+
         if (
             not config.product_default_applicable
             and default_value is not None
         ):
             raise HTTPException(
                 status_code=400,
-                detail=f"{attribute_name} is not applicable as a product default for this category"
+                detail=f"{attribute_name} is not applicable as a product default",
             )
 
-        # Product default required validation
         if (
             config.product_default_required
             and default_value is None
         ):
             raise HTTPException(
                 status_code=400,
-                detail=f"{attribute_name} is required for this product category"
+                detail=f"{attribute_name} is required as a product default",
             )
 
-        # Validate selected attribute master
         if default_value is not None:
 
             attribute_record = db.get(
                 fields["master"],
-                default_value
+                default_value,
             )
 
             if attribute_record is None:
                 raise HTTPException(
                     status_code=404,
-                    detail=f"Selected {attribute_name} does not exist"
+                    detail=f"Selected {attribute_name} does not exist",
                 )
 
             if not attribute_record.is_active:
                 raise HTTPException(
                     status_code=400,
-                    detail=f"Selected {attribute_name} is inactive"
+                    detail=f"Selected {attribute_name} is inactive",
                 )
 
-        # Every product must have a first variant.
-        # Therefore, a required variant attribute must have
-        # a corresponding value in the product defaults.
-        if (
-            config.variant_applicable
-            and config.variant_required
-            and default_value is None
-        ):
+
+# --------------------------------------------------
+# VALIDATE INITIAL VARIANT ATTRIBUTES
+# --------------------------------------------------
+
+def validate_initial_variant(
+    db: Session,
+    data: ProductCreate,
+    config_map: dict,
+):
+
+    initial_variant = data.initial_variant
+
+    variant_data = {}
+
+    for attribute_name, fields in ATTRIBUTE_FIELDS.items():
+
+        config = config_map.get(attribute_name)
+
+        variant_field = fields["variant_field"]
+        default_field = fields["default_field"]
+
+        # Read separately supplied initial variant value.
+        supplied_value = (
+            getattr(initial_variant, variant_field)
+            if initial_variant is not None
+            else None
+        )
+
+        # If no separate value is supplied,
+        # use the product default only when applicable.
+        if supplied_value is None:
+            supplied_value = getattr(data, default_field)
+
+        # Missing configuration means not applicable.
+        if config is None:
+
+            if supplied_value is not None:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"{attribute_name} is not applicable for this category",
+                )
+
+            variant_data[variant_field] = None
+            continue
+
+        # Variant applicability
+        if not config.variant_applicable:
+
+            if supplied_value is not None:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"{attribute_name} is not applicable for variants in this category",
+                )
+
+            variant_data[variant_field] = None
+            continue
+
+        # Variant required validation
+        if config.variant_required and supplied_value is None:
             raise HTTPException(
                 status_code=400,
-                detail=f"{attribute_name} is required for the first variant but no product default value was provided"
+                detail=f"{attribute_name} is required for the initial variant",
             )
 
-    return config_map
+        # Validate selected variant master record
+        if supplied_value is not None:
+
+            attribute_record = db.get(
+                fields["master"],
+                supplied_value,
+            )
+
+            if attribute_record is None:
+                raise HTTPException(
+                    status_code=404,
+                    detail=f"Selected variant {attribute_name} does not exist",
+                )
+
+            if not attribute_record.is_active:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Selected variant {attribute_name} is inactive",
+                )
+
+        variant_data[variant_field] = supplied_value
+
+    return variant_data
 
 
 # --------------------------------------------------
@@ -213,33 +302,37 @@ def validate_category_attributes(db: Session, data: ProductCreate):
 def create_initial_variant(
     product: Product,
     data: ProductCreate,
-    config_map: dict
+    variant_data: dict,
 ):
 
-    variant_data = {}
+    initial_variant = data.initial_variant
 
-    for attribute_name, fields in ATTRIBUTE_FIELDS.items():
-
-        config = config_map[attribute_name]
-
-        default_value = getattr(
-            data,
-            fields["default_field"]
-        )
-
-        if config.variant_applicable:
-            variant_data[fields["variant_field"]] = default_value
-        else:
-            variant_data[fields["variant_field"]] = None
-
-    variant = ProductVariant(
-        product_id=product.id,
-        **variant_data,
-        gross_weight=data.default_gross_weight,
-        net_weight=data.default_net_weight,
+    gross_weight = (
+        initial_variant.gross_weight
+        if initial_variant is not None
+        and initial_variant.gross_weight is not None
+        else data.default_gross_weight
     )
 
-    return variant
+    net_weight = (
+        initial_variant.net_weight
+        if initial_variant is not None
+        and initial_variant.net_weight is not None
+        else data.default_net_weight
+    )
+
+    if gross_weight < net_weight:
+        raise HTTPException(
+            status_code=400,
+            detail="Variant gross weight must be greater than or equal to net weight",
+        )
+
+    return ProductVariant(
+        product_id=product.id,
+        **variant_data,
+        gross_weight=gross_weight,
+        net_weight=net_weight,
+    )
 
 
 # --------------------------------------------------
@@ -250,7 +343,6 @@ def create_product(db: Session, data: ProductCreate):
 
     try:
 
-        # 1. Check duplicate Product ID
         existing = db.scalar(
             select(Product).where(
                 Product.product_id == data.product_id
@@ -260,48 +352,62 @@ def create_product(db: Session, data: ProductCreate):
         if existing:
             raise HTTPException(
                 status_code=409,
-                detail="Product ID already exists"
+                detail="Product ID already exists",
             )
 
-        # 2. Validate all master records
+        # 1. Validate required master records.
         validate_master_records(db, data)
 
-        # 3. Validate category attribute configuration
-        config_map = validate_category_attributes(
+        # 2. Load category-specific attribute configuration.
+        config_map = get_category_attribute_configurations(
             db,
-            data
+            data.category_id,
         )
 
-        # 4. Validate weights
+        # 3. Validate product defaults.
+        validate_product_default_attributes(
+            db,
+            data,
+            config_map,
+        )
+
+        # 4. Validate initial variant attributes.
+        variant_data = validate_initial_variant(
+            db,
+            data,
+            config_map,
+        )
+
+        # 5. Validate product default weights.
         if data.default_gross_weight < data.default_net_weight:
             raise HTTPException(
                 status_code=400,
-                detail="Gross weight must be greater than or equal to net weight"
+                detail="Product default gross weight must be greater than or equal to net weight",
             )
 
-        # 5. Prepare product data
-        product_data = data.model_dump()
+        # 6. Prepare product data.
+        product_data = data.model_dump(
+            exclude={"initial_variant"}
+        )
 
         product = Product(**product_data)
 
         db.add(product)
-
-        # Generate Product ID before creating its variant
         db.flush()
 
-        # 6. Automatically create first variant
+        # 7. Create initial variant.
         variant = create_initial_variant(
             product,
             data,
-            config_map
+            variant_data,
         )
 
         db.add(variant)
 
-        # 7. Commit product and variant together
+        # 8. Commit both records together.
         db.commit()
 
-        # 8. Fetch product with its variants
+        # 9. Return product with variants.
         created_product = db.scalar(
             select(Product)
             .options(selectinload(Product.variants))
@@ -319,9 +425,60 @@ def create_product(db: Session, data: ProductCreate):
 
         raise HTTPException(
             status_code=409,
-            detail="Product creation failed due to a database constraint or duplicate value"
+            detail="Product creation failed due to a database constraint or duplicate value",
         )
 
     except Exception:
         db.rollback()
         raise
+
+
+# --------------------------------------------------
+# GET PRODUCT CATALOGUE
+# --------------------------------------------------
+
+def get_products(
+    db: Session,
+    skip: int = 0,
+    limit: int = 20,
+):
+
+    statement = (
+        select(Product)
+        .options(selectinload(Product.variants))
+        .where(Product.is_active.is_(True))
+        .order_by(Product.id.desc())
+        .offset(skip)
+        .limit(limit)
+    )
+
+    return db.scalars(statement).all()
+
+
+# --------------------------------------------------
+# GET SINGLE PRODUCT
+# --------------------------------------------------
+
+def get_product_by_id(
+    db: Session,
+    product_db_id: int,
+):
+
+    statement = (
+        select(Product)
+        .options(selectinload(Product.variants))
+        .where(
+            Product.id == product_db_id,
+            Product.is_active.is_(True),
+        )
+    )
+
+    product = db.scalar(statement)
+
+    if product is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Product not found",
+        )
+
+    return product

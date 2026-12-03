@@ -1,19 +1,37 @@
 
-from fastapi import APIRouter, Depends
-from sqlalchemy.orm import Session
-
-from fastapi import APIRouter, Depends, UploadFile, File, HTTPException
+from fastapi import (
+    APIRouter,
+    Depends,
+    UploadFile,
+    File,
+    HTTPException,
+)
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.modules.products.bulk_upload.bulk_schema import BulkPreviewResponse
-from app.modules.products.bulk_upload.bulk_template import create_product_template
-from app.modules.products.bulk_upload.bulk_validation import validate_bulk_workbook
 
+from app.modules.products.product_service import (
+    create_product,
+    get_products,
+    get_product_by_id,
+)
 
-from app.database import get_db
-from app.modules.products.product_schema import ProductCreate, ProductResponse
-from app.modules.products.product_service import create_product
+from app.modules.products.product_schema import (
+    ProductCreate,
+    ProductResponse,
+)
+
+from app.modules.products.bulk_upload.bulk_schema import (
+    BulkPreviewResponse,
+)
+
+from app.modules.products.bulk_upload.bulk_validation import (
+    validate_bulk_workbook,
+)
+
+from app.modules.users.dependencies import require_roles
+from app.modules.users.models import User
+
 
 router = APIRouter(
     prefix="/api/products",
@@ -21,26 +39,93 @@ router = APIRouter(
 )
 
 
+# --------------------------------------------------
+# GET PRODUCT CATALOGUE
+# OWNER, SHOP_ADMIN, STAFF
+# --------------------------------------------------
+
+@router.get("/", response_model=list[ProductResponse])
+def list_products(
+    skip: int = 0,
+    limit: int = 20,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(
+        require_roles("OWNER", "SHOP_ADMIN", "STAFF")
+    ),
+):
+    if skip < 0:
+        raise HTTPException(
+            status_code=400,
+            detail="Skip cannot be negative",
+        )
+
+    if limit < 1 or limit > 100:
+        raise HTTPException(
+            status_code=400,
+            detail="Limit must be between 1 and 100",
+        )
+
+    return get_products(
+        db=db,
+        skip=skip,
+        limit=limit,
+    )
+
+
+# --------------------------------------------------
+# GET PRODUCT BY DATABASE ID
+# OWNER, SHOP_ADMIN, STAFF
+# --------------------------------------------------
+
+@router.get("/{product_db_id}", response_model=ProductResponse)
+def retrieve_product(
+    product_db_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(
+        require_roles("OWNER", "SHOP_ADMIN", "STAFF")
+    ),
+):
+    return get_product_by_id(
+        db=db,
+        product_db_id=product_db_id,
+    )
+
+
+# --------------------------------------------------
+# CREATE PRODUCT
+# OWNER ONLY
+# --------------------------------------------------
+
 @router.post("/", response_model=ProductResponse)
 def add_product(
     data: ProductCreate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(
+        require_roles("OWNER")
+    ),
 ):
     return create_product(db, data)
+
+
+# --------------------------------------------------
+# BULK UPLOAD PREVIEW
+# OWNER ONLY
+# --------------------------------------------------
 
 @router.post("/preview", response_model=BulkPreviewResponse)
 def preview_product_bulk_upload(
     file: UploadFile = File(...),
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(
+        require_roles("OWNER")
+    ),
 ):
-    # Validate uploaded file extension
-    if not file.filename.lower().endswith(".xlsx"):
+    if not file.filename or not file.filename.lower().endswith(".xlsx"):
         raise HTTPException(
             status_code=400,
             detail="Only .xlsx Excel files are supported."
         )
 
-    # Read uploaded Excel file
     file_content = file.file.read()
 
     if not file_content:
@@ -49,10 +134,8 @@ def preview_product_bulk_upload(
             detail="Uploaded Excel file is empty."
         )
 
-    # Run existing validation service
     result = validate_bulk_workbook(db, file_content)
 
-    # Count valid and invalid product groups
     valid_products = sum(
         1 for product in result["products"]
         if product["is_valid"]
@@ -62,7 +145,6 @@ def preview_product_bulk_upload(
         result["total_products"] - valid_products
     )
 
-    # Count valid and invalid variant rows
     valid_variants = sum(
         1 for variant in result["variants"]
         if not variant["errors"]

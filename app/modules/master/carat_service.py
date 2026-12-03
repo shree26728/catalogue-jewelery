@@ -1,10 +1,11 @@
 
+from fastapi import HTTPException
 from sqlalchemy import select
-from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
-from fastapi import HTTPException, status
+from sqlalchemy.orm import Session
 
 from app.modules.master.master import Carat
+
 from app.modules.master.carat_schema import (
     CaratCreate,
     CaratUpdate,
@@ -12,118 +13,193 @@ from app.modules.master.carat_schema import (
 )
 
 
-def create_carat(db: Session, data: CaratCreate):
-    code = data.code.strip().upper()
-    name = data.name.strip()
+# --------------------------------------------------
+# CREATE CARAT
+# --------------------------------------------------
 
-    if not code or not name:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Carat code and name cannot be empty.",
-        )
-
-    existing = db.scalar(
-        select(Carat).where(Carat.code == code)
-    )
-
-    if existing:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Carat code already exists.",
-        )
-
-    carat = Carat(
-        code=code,
-        name=name,
-        is_active=data.is_active,
-    )
-
+def create_carat(
+    db: Session,
+    data: CaratCreate,
+):
     try:
+        code = data.code.strip().upper()
+        name = data.name.strip()
+
+        if not code or not name:
+            raise HTTPException(
+                status_code=422,
+                detail="Carat code and name cannot be empty.",
+            )
+
+        existing = db.scalar(
+            select(Carat).where(Carat.code == code)
+        )
+
+        if existing:
+            raise HTTPException(
+                status_code=409,
+                detail="Carat code already exists.",
+            )
+
+        carat = Carat(
+            code=code,
+            name=name,
+            is_active=data.is_active,
+        )
+
         db.add(carat)
         db.commit()
         db.refresh(carat)
+
         return carat
+
+    except HTTPException:
+        db.rollback()
+        raise
 
     except IntegrityError:
         db.rollback()
         raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
+            status_code=409,
             detail="Carat code already exists or violates a database constraint.",
         )
 
 
-def get_carats(db: Session, active_only: bool = False):
-    query = select(Carat)
+# --------------------------------------------------
+# GET ALL CARATS
+# --------------------------------------------------
+
+def get_carats(
+    db: Session,
+    active_only: bool = True,
+):
+    statement = select(Carat)
 
     if active_only:
-        query = query.where(Carat.is_active.is_(True))
+        statement = statement.where(
+            Carat.is_active.is_(True)
+        )
 
-    return db.scalars(query.order_by(Carat.id)).all()
+    statement = statement.order_by(Carat.id)
+
+    return db.scalars(statement).all()
 
 
-def get_carat(db: Session, carat_id: int):
+# --------------------------------------------------
+# GET CARAT BY ID
+# --------------------------------------------------
+
+def get_carat(
+    db: Session,
+    carat_id: int,
+):
     carat = db.get(Carat, carat_id)
 
-    if not carat:
+    if carat is None:
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
+            status_code=404,
             detail="Carat not found.",
         )
 
     return carat
 
 
-def update_carat(db: Session, carat_id: int, data: CaratUpdate):
-    carat = get_carat(db, carat_id)
+# --------------------------------------------------
+# UPDATE CARAT
+# --------------------------------------------------
 
-    code = data.code.strip().upper()
-    name = data.name.strip()
-
-    if not code or not name:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Carat code and name cannot be empty.",
-        )
-
-    existing = db.scalar(
-        select(Carat).where(
-            Carat.code == code,
-            Carat.id != carat_id,
-        )
-    )
-
-    if existing:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Carat code already exists.",
-        )
-
-    carat.code = code
-    carat.name = name
-
+def update_carat(
+    db: Session,
+    carat_id: int,
+    data: CaratUpdate,
+):
     try:
+        carat = db.scalar(
+            select(Carat)
+            .where(Carat.id == carat_id)
+            .with_for_update()
+        )
+
+        if carat is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Carat not found.",
+            )
+
+        code = data.code.strip().upper()
+        name = data.name.strip()
+
+        if not code or not name:
+            raise HTTPException(
+                status_code=422,
+                detail="Carat code and name cannot be empty.",
+            )
+
+        existing = db.scalar(
+            select(Carat).where(
+                Carat.code == code,
+                Carat.id != carat_id,
+            )
+        )
+
+        if existing:
+            raise HTTPException(
+                status_code=409,
+                detail="Carat code already exists.",
+            )
+
+        carat.code = code
+        carat.name = name
+
         db.commit()
         db.refresh(carat)
+
         return carat
+
+    except HTTPException:
+        db.rollback()
+        raise
 
     except IntegrityError:
         db.rollback()
         raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
+            status_code=409,
             detail="Carat update violates a database constraint.",
         )
 
+
+# --------------------------------------------------
+# ACTIVATE / DEACTIVATE CARAT
+# --------------------------------------------------
 
 def update_carat_status(
     db: Session,
     carat_id: int,
     data: CaratStatusUpdate,
 ):
-    carat = get_carat(db, carat_id)
+    try:
+        carat = db.scalar(
+            select(Carat)
+            .where(Carat.id == carat_id)
+            .with_for_update()
+        )
 
-    carat.is_active = data.is_active
+        if carat is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Carat not found.",
+            )
 
-    db.commit()
-    db.refresh(carat)
+        carat.is_active = data.is_active
 
-    return carat
+        db.commit()
+        db.refresh(carat)
+
+        return carat
+
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=400,
+            detail="Unable to update carat status.",
+        )

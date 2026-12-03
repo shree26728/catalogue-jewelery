@@ -1,10 +1,11 @@
 
+from fastapi import HTTPException
 from sqlalchemy import select
-from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
-from fastapi import HTTPException, status
+from sqlalchemy.orm import Session
 
 from app.modules.master.master import Style
+
 from app.modules.master.style_schema import (
     StyleCreate,
     StyleUpdate,
@@ -12,118 +13,193 @@ from app.modules.master.style_schema import (
 )
 
 
-def create_style(db: Session, data: StyleCreate):
-    code = data.code.strip().upper()
-    name = data.name.strip()
+# --------------------------------------------------
+# CREATE STYLE
+# --------------------------------------------------
 
-    if not code or not name:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Style code and name cannot be empty.",
-        )
-
-    existing = db.scalar(
-        select(Style).where(Style.code == code)
-    )
-
-    if existing:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Style code already exists.",
-        )
-
-    style = Style(
-        code=code,
-        name=name,
-        is_active=data.is_active,
-    )
-
+def create_style(
+    db: Session,
+    data: StyleCreate,
+):
     try:
+        code = data.code.strip().upper()
+        name = data.name.strip()
+
+        if not code or not name:
+            raise HTTPException(
+                status_code=422,
+                detail="Style code and name cannot be empty.",
+            )
+
+        existing = db.scalar(
+            select(Style).where(Style.code == code)
+        )
+
+        if existing:
+            raise HTTPException(
+                status_code=409,
+                detail="Style code already exists.",
+            )
+
+        style = Style(
+            code=code,
+            name=name,
+            is_active=data.is_active,
+        )
+
         db.add(style)
         db.commit()
         db.refresh(style)
+
         return style
+
+    except HTTPException:
+        db.rollback()
+        raise
 
     except IntegrityError:
         db.rollback()
         raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
+            status_code=409,
             detail="Style code already exists or violates a database constraint.",
         )
 
 
-def get_styles(db: Session, active_only: bool = False):
-    query = select(Style)
+# --------------------------------------------------
+# GET ALL STYLES
+# --------------------------------------------------
+
+def get_styles(
+    db: Session,
+    active_only: bool = True,
+):
+    statement = select(Style)
 
     if active_only:
-        query = query.where(Style.is_active.is_(True))
+        statement = statement.where(
+            Style.is_active.is_(True)
+        )
 
-    return db.scalars(query.order_by(Style.id)).all()
+    statement = statement.order_by(Style.id)
+
+    return db.scalars(statement).all()
 
 
-def get_style(db: Session, style_id: int):
+# --------------------------------------------------
+# GET STYLE BY ID
+# --------------------------------------------------
+
+def get_style(
+    db: Session,
+    style_id: int,
+):
     style = db.get(Style, style_id)
 
-    if not style:
+    if style is None:
         raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
+            status_code=404,
             detail="Style not found.",
         )
 
     return style
 
 
-def update_style(db: Session, style_id: int, data: StyleUpdate):
-    style = get_style(db, style_id)
+# --------------------------------------------------
+# UPDATE STYLE
+# --------------------------------------------------
 
-    code = data.code.strip().upper()
-    name = data.name.strip()
-
-    if not code or not name:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Style code and name cannot be empty.",
-        )
-
-    existing = db.scalar(
-        select(Style).where(
-            Style.code == code,
-            Style.id != style_id,
-        )
-    )
-
-    if existing:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail="Style code already exists.",
-        )
-
-    style.code = code
-    style.name = name
-
+def update_style(
+    db: Session,
+    style_id: int,
+    data: StyleUpdate,
+):
     try:
+        style = db.scalar(
+            select(Style)
+            .where(Style.id == style_id)
+            .with_for_update()
+        )
+
+        if style is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Style not found.",
+            )
+
+        code = data.code.strip().upper()
+        name = data.name.strip()
+
+        if not code or not name:
+            raise HTTPException(
+                status_code=422,
+                detail="Style code and name cannot be empty.",
+            )
+
+        existing = db.scalar(
+            select(Style).where(
+                Style.code == code,
+                Style.id != style_id,
+            )
+        )
+
+        if existing:
+            raise HTTPException(
+                status_code=409,
+                detail="Style code already exists.",
+            )
+
+        style.code = code
+        style.name = name
+
         db.commit()
         db.refresh(style)
+
         return style
+
+    except HTTPException:
+        db.rollback()
+        raise
 
     except IntegrityError:
         db.rollback()
         raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
+            status_code=409,
             detail="Style update violates a database constraint.",
         )
 
+
+# --------------------------------------------------
+# ACTIVATE / DEACTIVATE STYLE
+# --------------------------------------------------
 
 def update_style_status(
     db: Session,
     style_id: int,
     data: StyleStatusUpdate,
 ):
-    style = get_style(db, style_id)
+    try:
+        style = db.scalar(
+            select(Style)
+            .where(Style.id == style_id)
+            .with_for_update()
+        )
 
-    style.is_active = data.is_active
+        if style is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Style not found.",
+            )
 
-    db.commit()
-    db.refresh(style)
+        style.is_active = data.is_active
 
-    return style
+        db.commit()
+        db.refresh(style)
+
+        return style
+
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=400,
+            detail="Unable to update style status.",
+        )

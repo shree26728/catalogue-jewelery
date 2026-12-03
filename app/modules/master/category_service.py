@@ -1,131 +1,224 @@
 
 from fastapi import HTTPException
-from sqlalchemy.orm import Session
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm import Session
 
-from app.modules.master.master import Category
+from app.modules.master.master import Category, Subcategory
 
 
-def get_categories(db: Session, active_only: bool = False):
-    query = db.query(Category)
+# --------------------------------------------------
+# GET ALL CATEGORIES
+# --------------------------------------------------
+
+def get_categories(
+    db: Session,
+    active_only: bool = True,
+):
+    statement = select(Category).order_by(Category.name.asc())
 
     if active_only:
-        query = query.filter(Category.is_active.is_(True))
+        statement = statement.where(
+            Category.is_active.is_(True)
+        )
 
-    return query.order_by(Category.name.asc()).all()
+    return db.scalars(statement).all()
 
 
-def get_category_by_id(db: Session, category_id: int):
-    category = (
-        db.query(Category)
-        .filter(Category.id == category_id)
-        .first()
-    )
+# --------------------------------------------------
+# GET CATEGORY BY ID
+# --------------------------------------------------
 
-    if not category:
+def get_category_by_id(
+    db: Session,
+    category_id: int,
+):
+    category = db.get(Category, category_id)
+
+    if category is None:
         raise HTTPException(
             status_code=404,
-            detail="Category not found"
+            detail="Category not found",
         )
 
     return category
 
 
-def create_category(db: Session, data):
-    code = data.code.strip().upper()
-    name = data.name.strip()
+# --------------------------------------------------
+# CREATE CATEGORY
+# --------------------------------------------------
 
-    if not code or not name:
-        raise HTTPException(
-            status_code=422,
-            detail="Category code and name cannot be empty"
-        )
-
-    existing = (
-        db.query(Category)
-        .filter(Category.code == code)
-        .first()
-    )
-
-    if existing:
-        raise HTTPException(
-            status_code=409,
-            detail="Category code already exists"
-        )
-
-    category = Category(
-        code=code,
-        name=name,
-        is_active=data.is_active
-    )
-
+def create_category(
+    db: Session,
+    data,
+):
     try:
+        code = data.code.strip().upper()
+        name = data.name.strip()
+
+        if not code or not name:
+            raise HTTPException(
+                status_code=422,
+                detail="Category code and name cannot be empty",
+            )
+
+        existing = db.scalar(
+            select(Category).where(
+                Category.code == code
+            )
+        )
+
+        if existing:
+            raise HTTPException(
+                status_code=409,
+                detail="Category code already exists",
+            )
+
+        category = Category(
+            code=code,
+            name=name,
+            is_active=data.is_active,
+        )
+
         db.add(category)
         db.commit()
         db.refresh(category)
+
         return category
+
+    except HTTPException:
+        db.rollback()
+        raise
 
     except IntegrityError:
         db.rollback()
         raise HTTPException(
             status_code=409,
-            detail="Category code already exists"
+            detail="Category code already exists",
         )
 
 
-def update_category(db: Session, category_id: int, data):
-    category = get_category_by_id(db, category_id)
+# --------------------------------------------------
+# UPDATE CATEGORY
+# --------------------------------------------------
 
-    code = data.code.strip().upper()
-    name = data.name.strip()
-
-    if not code or not name:
-        raise HTTPException(
-            status_code=422,
-            detail="Category code and name cannot be empty"
-        )
-
-    duplicate = (
-        db.query(Category)
-        .filter(
-            Category.code == code,
-            Category.id != category_id
-        )
-        .first()
-    )
-
-    if duplicate:
-        raise HTTPException(
-            status_code=409,
-            detail="Category code already exists"
-        )
-
-    category.code = code
-    category.name = name
-
+def update_category(
+    db: Session,
+    category_id: int,
+    data,
+):
     try:
+        category = db.scalar(
+            select(Category)
+            .where(Category.id == category_id)
+            .with_for_update()
+        )
+
+        if category is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Category not found",
+            )
+
+        code = data.code.strip().upper()
+        name = data.name.strip()
+
+        if not code or not name:
+            raise HTTPException(
+                status_code=422,
+                detail="Category code and name cannot be empty",
+            )
+
+        duplicate = db.scalar(
+            select(Category).where(
+                Category.code == code,
+                Category.id != category_id,
+            )
+        )
+
+        if duplicate:
+            raise HTTPException(
+                status_code=409,
+                detail="Category code already exists",
+            )
+
+        category.code = code
+        category.name = name
+
         db.commit()
         db.refresh(category)
+
         return category
+
+    except HTTPException:
+        db.rollback()
+        raise
 
     except IntegrityError:
         db.rollback()
         raise HTTPException(
             status_code=409,
-            detail="Category code already exists"
+            detail="Category code already exists",
         )
 
+
+# --------------------------------------------------
+# ACTIVATE / DEACTIVATE CATEGORY
+# --------------------------------------------------
 
 def update_category_status(
     db: Session,
     category_id: int,
-    is_active: bool
+    is_active: bool,
 ):
-    category = get_category_by_id(db, category_id)
+    try:
+        category = db.scalar(
+            select(Category)
+            .where(Category.id == category_id)
+            .with_for_update()
+        )
 
-    category.is_active = is_active
+        if category is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Category not found",
+            )
 
-    db.commit()
-    db.refresh(category)
+        # Prevent deactivation when active subcategories exist
+        if not is_active:
+            active_subcategory = db.scalar(
+                select(Subcategory.id)
+                .where(
+                    Subcategory.category_id == category_id,
+                    Subcategory.is_active.is_(True),
+                )
+                .limit(1)
+            )
 
-    return category
+            if active_subcategory is not None:
+                raise HTTPException(
+                    status_code=400,
+                    detail=(
+                        "Cannot deactivate this category because "
+                        "active subcategories exist. Deactivate "
+                        "the subcategories first."
+                    ),
+                )
+
+        category.is_active = is_active
+
+        db.commit()
+        db.refresh(category)
+
+        return category
+
+    except HTTPException:
+        db.rollback()
+        raise
+
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=400,
+            detail="Unable to update category status",
+        )

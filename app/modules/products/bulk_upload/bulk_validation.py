@@ -199,6 +199,9 @@ def validate_product_attribute_config(
     CategoryAttributeConfig.
 
     Product default rules are independent of variant rules.
+
+    Missing or inactive configuration means the attribute
+    is not applicable for this category.
     """
 
     errors = []
@@ -212,6 +215,7 @@ def validate_product_attribute_config(
     config_map = {
         config.attribute_name: config
         for config in configurations
+        if config.is_active
     }
 
     for attribute_name, fields in ATTRIBUTE_CONFIG_FIELDS.items():
@@ -219,32 +223,25 @@ def validate_product_attribute_config(
         db_field, excel_column = fields
 
         config = config_map.get(attribute_name)
-
-        if config is None:
-            errors.append({
-                "row_number": row_number,
-                "column": excel_column,
-                "message": (
-                    f"{attribute_name} configuration "
-                    "is missing for this category."
-                )
-            })
-            continue
-
-        if not config.is_active:
-            errors.append({
-                "row_number": row_number,
-                "column": excel_column,
-                "message": (
-                    f"{attribute_name} configuration "
-                    "is inactive for this category."
-                )
-            })
-            continue
-
         default_value = resolved_data.get(db_field)
 
-        # Attribute is not applicable for product defaults.
+        # Missing or inactive configuration:
+        # Attribute is not applicable.
+        if config is None:
+
+            if default_value is not None:
+                errors.append({
+                    "row_number": row_number,
+                    "column": excel_column,
+                    "message": (
+                        f"{attribute_name} is not applicable "
+                        "as a product default for this category."
+                    ),
+                })
+
+            continue
+
+        # Product default applicability
         if (
             not config.product_default_applicable
             and default_value is not None
@@ -255,10 +252,10 @@ def validate_product_attribute_config(
                 "message": (
                     f"{attribute_name} is not applicable "
                     "as a product default for this category."
-                )
+                ),
             })
 
-        # Attribute is mandatory for product defaults.
+        # Product default required
         if (
             config.product_default_required
             and default_value is None
@@ -269,10 +266,11 @@ def validate_product_attribute_config(
                 "message": (
                     f"{attribute_name} is required "
                     "for this product category."
-                )
+                ),
             })
 
     return errors
+
 
 
 def validate_variant_master_codes(
@@ -284,6 +282,9 @@ def validate_variant_master_codes(
     """
     Resolve variant master codes and validate them
     against the product category configuration.
+
+    Required attributes are validated independently
+    for every variant row.
     """
 
     resolved_data = {}
@@ -298,6 +299,7 @@ def validate_variant_master_codes(
     config_map = {
         config.attribute_name: config
         for config in configurations
+        if config.is_active
     }
 
     variant_attributes = {
@@ -313,25 +315,31 @@ def validate_variant_master_codes(
 
         code = variant_data.get(excel_column)
 
-        config = config_map.get(attribute_name)
-
-        # Check configuration
-        if config is None or not config.is_active:
-            errors.append({
-                "row_number": row_number,
-                "column": excel_column,
-                "message": (
-                    f"{attribute_name} configuration is "
-                    "missing or inactive for this category."
-                )
-            })
-            continue
-
         is_empty = (
             code is None or str(code).strip() == ""
         )
 
-        # Check whether attribute is applicable
+        config = config_map.get(attribute_name)
+
+        # Missing or inactive configuration:
+        # Attribute is not applicable.
+        if config is None:
+
+            resolved_data[db_field] = None
+
+            if not is_empty:
+                errors.append({
+                    "row_number": row_number,
+                    "column": excel_column,
+                    "message": (
+                        f"{attribute_name} is not applicable "
+                        "for variants in this category."
+                    ),
+                })
+
+            continue
+
+        # Variant applicability
         if not config.variant_applicable:
 
             resolved_data[db_field] = None
@@ -343,23 +351,25 @@ def validate_variant_master_codes(
                     "message": (
                         f"{attribute_name} is not applicable "
                         "for variants in this category."
-                    )
+                    ),
                 })
 
             continue
 
-        # Check required attributes
+        # Required variant attribute
         if config.variant_required and is_empty:
+
+            resolved_data[db_field] = None
+
             errors.append({
                 "row_number": row_number,
                 "column": excel_column,
                 "message": (
                     f"{attribute_name} is required "
                     "for variants in this category."
-                )
+                ),
             })
 
-            resolved_data[db_field] = None
             continue
 
         # Optional attribute can be blank
@@ -367,13 +377,13 @@ def validate_variant_master_codes(
             resolved_data[db_field] = None
             continue
 
-        # Resolve master code
+        # Resolve active master code
         normalized_code = str(code).strip().upper()
 
         master_id = resolve_master_code(
             db,
             VARIANT_CODE_FIELDS[excel_column][1],
-            normalized_code
+            normalized_code,
         )
 
         if master_id is None:
@@ -383,8 +393,9 @@ def validate_variant_master_codes(
                 "message": (
                     f"Invalid or inactive master code: "
                     f"{normalized_code}"
-                )
+                ),
             })
+
             resolved_data[db_field] = None
             continue
 
@@ -797,6 +808,128 @@ def validate_duplicate_variant_combinations(
     return errors
 
 
+
+def validate_keyword_product_references(
+    products: list,
+    keywords: list,
+):
+    """
+    Every keyword must reference a product
+    present in the Products worksheet.
+    """
+
+    errors = []
+
+    product_ids = {
+        normalize_product_id(item["data"].get("Product_ID"))
+        for item in products
+        if normalize_product_id(item["data"].get("Product_ID"))
+    }
+
+    for item in keywords:
+
+        row_number = item["row_number"]
+        data = item["data"]
+
+        product_id = normalize_product_id(
+            data.get("Product_ID")
+        )
+
+        keyword = (
+            str(data.get("Keyword")).strip()
+            if data.get("Keyword") is not None
+            else ""
+        )
+
+        if not product_id:
+            errors.append({
+                "sheet": "Keywords",
+                "row_number": row_number,
+                "product_id": None,
+                "column": "Product_ID",
+                "message": "Product_ID is required."
+            })
+
+        elif product_id not in product_ids:
+            errors.append({
+                "sheet": "Keywords",
+                "row_number": row_number,
+                "product_id": product_id,
+                "column": "Product_ID",
+                "message": (
+                    f"Product_ID '{product_id}' does not "
+                    "exist in the Products worksheet."
+                )
+            })
+
+        if not keyword:
+            errors.append({
+                "sheet": "Keywords",
+                "row_number": row_number,
+                "product_id": product_id or None,
+                "column": "Keyword",
+                "message": "Keyword is required."
+            })
+
+    return errors
+
+
+def validate_duplicate_keywords(keywords: list):
+    """
+    Detect duplicate keywords for the same product.
+    Comparison is case-insensitive.
+    """
+
+    errors = []
+    keyword_groups = {}
+
+    for item in keywords:
+
+        row_number = item["row_number"]
+        data = item["data"]
+
+        product_id = normalize_product_id(
+            data.get("Product_ID")
+        )
+
+        keyword = (
+            str(data.get("Keyword")).strip()
+            if data.get("Keyword") is not None
+            else ""
+        )
+
+        if not product_id or not keyword:
+            continue
+
+        combination_key = (
+            product_id,
+            keyword.casefold()
+        )
+
+        keyword_groups.setdefault(
+            combination_key,
+            []
+        ).append(row_number)
+
+    for combination_key, row_numbers in keyword_groups.items():
+
+        if len(row_numbers) > 1:
+
+            product_id, keyword = combination_key
+
+            for row_number in row_numbers:
+                errors.append({
+                    "sheet": "Keywords",
+                    "row_number": row_number,
+                    "product_id": product_id,
+                    "column": "Keyword",
+                    "message": (
+                        f"Duplicate keyword '{keyword}' "
+                        f"found for product '{product_id}'."
+                    )
+                })
+
+    return errors
 
 
 def validate_bulk_workbook(db: Session, file_content: bytes):

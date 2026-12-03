@@ -4,6 +4,14 @@ from logging.config import fileConfig
 from app.database.base import Base
 from app.core.config import settings
 from sqlalchemy import create_engine
+from app.database.base import Base
+from app.modules.users.models import Shop, User, ApprovalHistory
+
+from app.core.config import settings
+from sqlalchemy import create_engine
+from alembic import context
+
+target_metadata = Base.metadata
 
 from alembic import context
 

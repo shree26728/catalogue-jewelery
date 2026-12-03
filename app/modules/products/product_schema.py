@@ -5,6 +5,23 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 # --------------------------------------------------
+# INITIAL VARIANT CREATE SCHEMA
+# --------------------------------------------------
+
+class InitialVariantCreate(BaseModel):
+
+    # Variant attributes are independent of product defaults.
+    carat_id: int | None = Field(default=None, gt=0)
+    color_id: int | None = Field(default=None, gt=0)
+    size_id: int | None = Field(default=None, gt=0)
+    style_id: int | None = Field(default=None, gt=0)
+
+    # If omitted, product default weights will be used.
+    gross_weight: Decimal | None = Field(default=None, gt=0)
+    net_weight: Decimal | None = Field(default=None, gt=0)
+
+
+# --------------------------------------------------
 # PRODUCT CREATE SCHEMA
 # --------------------------------------------------
 
@@ -30,18 +47,20 @@ class ProductCreate(BaseModel):
     gender_id: int = Field(gt=0)
     uom_id: int = Field(gt=0)
 
-    # Default attributes
-    # Required/optional status is validated
-    # dynamically using category_attribute_config.
-
+    # Product default attributes
     default_carat_id: int | None = Field(default=None, gt=0)
     default_color_id: int | None = Field(default=None, gt=0)
     default_size_id: int | None = Field(default=None, gt=0)
     default_style_id: int | None = Field(default=None, gt=0)
 
-    # Default weights
+    # Product default weights
     default_gross_weight: Decimal = Field(gt=0)
     default_net_weight: Decimal = Field(gt=0)
+
+    # Initial variant
+    # If omitted, applicable product defaults are used
+    # for the initial variant.
+    initial_variant: InitialVariantCreate | None = None
 
     # Other product details
     wastage: Decimal = Field(ge=0)
@@ -96,13 +115,13 @@ class ProductResponse(BaseModel):
     gender_id: int
     uom_id: int
 
-    # Default attributes
+    # Product default attributes
     default_carat_id: int | None
     default_color_id: int | None
     default_size_id: int | None
     default_style_id: int | None
 
-    # Default weights
+    # Product default weights
     default_gross_weight: Decimal
     default_net_weight: Decimal
 
@@ -111,7 +130,7 @@ class ProductResponse(BaseModel):
     keywords: list[str]
     is_active: bool
 
-    # Automatically generated variants
+    # Variants
     variants: list[ProductVariantResponse]
 
     model_config = ConfigDict(from_attributes=True)

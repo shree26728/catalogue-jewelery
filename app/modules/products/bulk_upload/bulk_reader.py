@@ -7,12 +7,18 @@ from openpyxl import load_workbook
 from app.modules.products.bulk_upload.bulk_template import (
     PRODUCT_COLUMNS,
     VARIANT_COLUMNS,
+    KEYWORD_COLUMNS
 )
 
 
 def read_bulk_workbook(file_content: bytes):
     """
     Read and validate the Product Bulk Upload Excel workbook.
+
+    Required worksheets:
+        1. Products
+        2. Variants
+        3. Keywords
 
     Returns:
         {
@@ -23,6 +29,12 @@ def read_bulk_workbook(file_content: bytes):
                 }
             ],
             "variants": [
+                {
+                    "row_number": 2,
+                    "data": {...}
+                }
+            ],
+            "keywords": [
                 {
                     "row_number": 2,
                     "data": {...}
@@ -41,11 +53,19 @@ def read_bulk_workbook(file_content: bytes):
     except Exception:
         raise HTTPException(
             status_code=400,
-            detail="Invalid Excel file. Please upload a valid .xlsx workbook."
+            detail=(
+                "Invalid Excel file. "
+                "Please upload a valid .xlsx workbook."
+            )
         )
 
     try:
-        required_sheets = ["Products", "Variants"]
+        # Validate required worksheets.
+        required_sheets = [
+            "Products",
+            "Variants",
+            "Keywords"
+        ]
 
         for sheet_name in required_sheets:
             if sheet_name not in workbook.sheetnames:
@@ -54,9 +74,12 @@ def read_bulk_workbook(file_content: bytes):
                     detail=f"Missing required worksheet: {sheet_name}"
                 )
 
+        # Get worksheets.
         products_ws = workbook["Products"]
         variants_ws = workbook["Variants"]
+        keywords_ws = workbook["Keywords"]
 
+        # Validate worksheet headers.
         validate_headers(
             products_ws,
             PRODUCT_COLUMNS,
@@ -69,6 +92,13 @@ def read_bulk_workbook(file_content: bytes):
             "Variants"
         )
 
+        validate_headers(
+            keywords_ws,
+            KEYWORD_COLUMNS,
+            "Keywords"
+        )
+
+        # Read worksheet data.
         products = read_sheet_rows(
             products_ws,
             PRODUCT_COLUMNS
@@ -79,9 +109,15 @@ def read_bulk_workbook(file_content: bytes):
             VARIANT_COLUMNS
         )
 
+        keywords = read_sheet_rows(
+            keywords_ws,
+            KEYWORD_COLUMNS
+        )
+
         return {
             "products": products,
-            "variants": variants
+            "variants": variants,
+            "keywords": keywords
         }
 
     finally:
@@ -89,6 +125,12 @@ def read_bulk_workbook(file_content: bytes):
 
 
 def validate_headers(ws, expected_columns, sheet_name):
+    """
+    Validate worksheet column names and order.
+    Extra non-empty columns are not allowed.
+    Trailing empty Excel columns are ignored.
+    """
+
     actual_columns = [
         cell.value
         for cell in next(
@@ -99,13 +141,17 @@ def validate_headers(ws, expected_columns, sheet_name):
         )
     ]
 
-    actual_columns = actual_columns[:len(expected_columns)]
+    # Remove trailing empty header cells.
+    while actual_columns and actual_columns[-1] is None:
+        actual_columns.pop()
 
     if actual_columns != expected_columns:
         raise HTTPException(
             status_code=400,
             detail={
-                "message": f"Invalid headers in {sheet_name} worksheet.",
+                "message": (
+                    f"Invalid headers in {sheet_name} worksheet."
+                ),
                 "expected": expected_columns,
                 "received": actual_columns
             }
@@ -113,6 +159,11 @@ def validate_headers(ws, expected_columns, sheet_name):
 
 
 def read_sheet_rows(ws, columns):
+    """
+    Read worksheet rows and preserve original Excel row numbers.
+    Completely empty rows are ignored.
+    """
+
     rows = []
 
     for row_number, values in enumerate(

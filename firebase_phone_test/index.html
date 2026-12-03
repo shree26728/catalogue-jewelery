@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue - Firebase Authentication Test</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 11px 16px;
+            margin: 5px 0;
+            cursor: pointer;
+            background: #1769aa;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        hr {
+            margin: 25px 0;
+        }
+
+        pre {
+            background: #eee;
+            padding: 15px;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Catalogue Firebase Authentication Test</h2>
+
+        <h3>Step 1: Email Login</h3>
+
+        <input id="email" type="email" placeholder="Enter Gmail address">
+
+        <input id="password" type="password" placeholder="Enter Firebase password">
+
+        <button id="loginBtn">Login</button>
+
+        <button id="verifyEmailBtn" disabled>
+            Send Email Verification
+        </button>
+
+        <button id="refreshStatusBtn" disabled>
+            Refresh Verification Status
+        </button>
+
+        <hr>
+
+        <h3>Step 2: Link Mobile Number</h3>
+
+        <input id="phone" type="tel" placeholder="+919876543210">
+
+        <div id="recaptcha-container"></div>
+
+        <button id="sendOtpBtn" disabled>
+            Send Phone OTP
+        </button>
+
+        <input id="otp" type="text" placeholder="Enter OTP">
+
+        <button id="verifyOtpBtn" disabled>
+            Verify OTP and Link Phone
+        </button>
+
+        <hr>
+
+        <h3>Result</h3>
+
+        <pre id="result">Waiting for login...</pre>
+
+    </div>
+
+    <script type="module">
+
+        import { initializeApp } from
+            "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            RecaptchaVerifier,
+            PhoneAuthProvider,
+            linkWithCredential,
+            sendEmailVerification,
+            reload
+        } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+        // IMPORTANT:
+        // Use your existing Firebase Web App configuration.
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC2VwGNHWjUwtVq3AJbsg9k7DpzKJK7g90",
+            authDomain: "catalogue-management-352c5.firebaseapp.com",
+            projectId: "catalogue-management-352c5",
+            appId: "1:826715868148:web:e7ad7dc12abc48fef9c7a1"
+        };
+
+
+        // Initialize Firebase
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        window.getFirebaseToken = async function () {
+            if (!auth.currentUser) {
+                throw new Error("No Firebase user is signed in");
+            }
+
+            return await auth.currentUser.getIdToken(true);
+        };
+
+        let verificationId = null;
+        let recaptchaVerifier = null;
+
+        const result = document.getElementById("result");
+
+
+        function show(message) {
+            result.textContent = message;
+        }
+
+
+        // Initialize reCAPTCHA
+
+        function initializeRecaptcha() {
+
+            if (recaptchaVerifier) {
+                return;
+            }
+
+            recaptchaVerifier = new RecaptchaVerifier(
+                auth,
+                "recaptcha-container",
+                {
+                    size: "normal",
+                    callback: () => {
+                        console.log("reCAPTCHA completed");
+                    },
+                    "expired-callback": () => {
+                        show("reCAPTCHA expired. Please verify again.");
+                    }
+                }
+            );
+        }
+
+
+        // STEP 1: EMAIL LOGIN
+
+        document.getElementById("loginBtn").onclick = async () => {
+
+            try {
+
+                const email =
+                    document.getElementById("email").value.trim();
+
+                const password =
+                    document.getElementById("password").value;
+
+                if (!email || !password) {
+                    throw new Error("Enter email and password.");
+                }
+
+                const credential = await signInWithEmailAndPassword(
+                    auth,
+                    email,
+                    password
+                );
+
+                await reload(credential.user);
+
+                const user = auth.currentUser;
+
+                document.getElementById("verifyEmailBtn").disabled = false;
+                document.getElementById("refreshStatusBtn").disabled = false;
+
+                if (user.emailVerified) {
+                    document.getElementById("sendOtpBtn").disabled = false;
+
+                    initializeRecaptcha();
+                } else {
+                    document.getElementById("sendOtpBtn").disabled = true;
+                }
+
+                show(
+                    "EMAIL LOGIN SUCCESSFUL\n\n" +
+                    "Firebase UID: " + user.uid + "\n" +
+                    "Email: " + user.email + "\n" +
+                    "Email Verified: " + user.emailVerified + "\n" +
+                    "Phone Number: " + (user.phoneNumber || "Not linked")
+                );
+
+            } catch (error) {
+
+                show("LOGIN ERROR:\n" + error.code + "\n" + error.message);
+
+            }
+
+        };
+
+
+        // STEP 2: SEND EMAIL VERIFICATION
+
+        document.getElementById("verifyEmailBtn").onclick = async () => {
+
+            try {
+
+                if (!auth.currentUser) {
+                    throw new Error("Please login first.");
+                }
+
+                await sendEmailVerification(auth.currentUser);
+
+                show(
+                    "EMAIL VERIFICATION SENT SUCCESSFULLY\n\n" +
+                    "Email: " + auth.currentUser.email + "\n\n" +
+                    "Open your Gmail inbox and click the Firebase verification link."
+                );
+
+            } catch (error) {
+
+                show("EMAIL VERIFICATION ERROR:\n" + error.code + "\n" + error.message);
+
+            }
+
+        };
+
+
+        // STEP 3: REFRESH EMAIL VERIFICATION STATUS
+
+        document.getElementById("refreshStatusBtn").onclick = async () => {
+
+            try {
+
+                if (!auth.currentUser) {
+                    throw new Error("Please login again.");
+                }
+
+                await reload(auth.currentUser);
+
+                const user = auth.currentUser;
+
+                if (user.emailVerified) {
+
+                    document.getElementById("sendOtpBtn").disabled = false;
+
+                    initializeRecaptcha();
+
+                }
+
+                show(
+                    "EMAIL STATUS UPDATED\n\n" +
+                    "Firebase UID: " + user.uid + "\n" +
+                    "Email: " + user.email + "\n" +
+                    "Email Verified: " + user.emailVerified + "\n" +
+                    "Phone Number: " + (user.phoneNumber || "Not linked")
+                );
+
+            } catch (error) {
+
+                show("STATUS ERROR:\n" + error.code + "\n" + error.message);
+
+            }
+
+        };
+
+
+        // STEP 4: SEND PHONE OTP
+
+        document.getElementById("sendOtpBtn").onclick = async () => {
+            try {
+                if (!auth.currentUser) {
+                    throw new Error("Please login first.");
+                }
+
+                await reload(auth.currentUser);
+
+                if (!auth.currentUser.emailVerified) {
+                    throw new Error("Please verify your email first.");
+                }
+
+                const phone = document.getElementById("phone").value.trim();
+
+                if (!phone.startsWith("+")) {
+                    throw new Error(
+                        "Enter phone number with country code. Example: +919876543210"
+                    );
+                }
+
+                initializeRecaptcha();
+
+                const phoneProvider = new PhoneAuthProvider(auth);
+
+                verificationId = await phoneProvider.verifyPhoneNumber(
+                    phone,
+                    recaptchaVerifier
+                );
+
+                document.getElementById("verifyOtpBtn").disabled = false;
+
+                show(
+                    "TEST PHONE VERIFICATION INITIATED\n\n" +
+                    "Phone: " + phone + "\n" +
+                    "Enter the predefined test OTP configured in Firebase Console."
+                );
+
+            } catch (error) {
+                show("OTP ERROR:\n" + error.code + "\n" + error.message);
+            }
+        };
+
+        // STEP 5: VERIFY OTP AND LINK PHONE
+
+        document.getElementById("verifyOtpBtn").onclick = async () => {
+            try {
+                if (!verificationId) {
+                    throw new Error("Please request phone verification first.");
+                }
+
+                const otp = document.getElementById("otp").value.trim();
+
+                if (!otp) {
+                    throw new Error("Enter the test OTP.");
+                }
+
+                const phoneCredential = PhoneAuthProvider.credential(
+                    verificationId,
+                    otp
+                );
+
+                const result = await linkWithCredential(
+                    auth.currentUser,
+                    phoneCredential
+                );
+
+                const user = result.user;
+
+                show(
+                    "PHONE LINKED SUCCESSFULLY!\n\n" +
+                    "Firebase UID: " + user.uid + "\n" +
+                    "Email: " + user.email + "\n" +
+                    "Email Verified: " + user.emailVerified + "\n" +
+                    "Phone Number: " + user.phoneNumber + "\n\n" +
+                    "SUCCESS: Both credentials belong to the same Firebase UID."
+                );
+
+                document.getElementById("verifyOtpBtn").disabled = true;
+
+            } catch (error) {
+                show("PHONE LINKING ERROR:\n" + error.code + "\n" + error.message);
+            }
+        };
+    </script>
+
+</body>
+
+</html>

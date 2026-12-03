@@ -47,7 +47,9 @@ class ProductType(Base, MasterMixin):
 
 
 # 4. Category Master
+# 4. Category Master
 class Category(Base, MasterMixin):
+
     __tablename__ = "categories"
 
     subcategories = relationship(
@@ -55,7 +57,10 @@ class Category(Base, MasterMixin):
         back_populates="category"
     )
 
-
+    attribute_configs = relationship(
+        "CategoryAttributeConfig",
+        back_populates="category"
+    )
 # 5. Subcategory Master
 class Subcategory(Base):
     __tablename__ = "subcategories"
