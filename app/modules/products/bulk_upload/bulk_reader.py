@@ -162,6 +162,7 @@ def read_sheet_rows(ws, columns):
     """
     Read worksheet rows and preserve original Excel row numbers.
     Completely empty rows are ignored.
+    Rejects unexpected data beyond the defined template columns.
     """
 
     rows = []
@@ -173,6 +174,21 @@ def read_sheet_rows(ws, columns):
         ),
         start=2
     ):
+
+        # Reject unexpected values beyond template columns.
+        extra_values = values[len(columns):]
+
+        if any(
+            value is not None and str(value).strip() != ""
+            for value in extra_values
+        ):
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    f"Unexpected data found beyond the defined "
+                    f"columns in row {row_number}."
+                )
+            )
 
         data = {
             column: value

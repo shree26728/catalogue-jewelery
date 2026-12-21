@@ -1,5 +1,6 @@
 
 from pydantic import BaseModel, Field
+from typing import Any
 
 
 class BulkRowError(BaseModel):
@@ -8,6 +9,22 @@ class BulkRowError(BaseModel):
     product_id: str | None = None
     column: str | None = None
     message: str
+
+
+class BulkProductPreview(BaseModel):
+    row_number: int
+    product_id: str | None = None
+    data: dict[str, Any]
+    is_valid: bool
+    errors: list[BulkRowError] = Field(default_factory=list)
+
+
+class BulkVariantPreview(BaseModel):
+    row_number: int
+    product_id: str | None = None
+    data: dict[str, Any]
+    is_valid: bool
+    errors: list[BulkRowError] = Field(default_factory=list)
 
 
 class BulkPreviewResponse(BaseModel):
@@ -19,6 +36,9 @@ class BulkPreviewResponse(BaseModel):
 
     valid_variants: int
     invalid_variants: int
+
+    products: list[BulkProductPreview] = Field(default_factory=list)
+    variants: list[BulkVariantPreview] = Field(default_factory=list)
 
     errors: list[BulkRowError] = Field(default_factory=list)
 

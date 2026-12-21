@@ -97,15 +97,15 @@ def get_registration_status(
                 "shop_code": shop.shop_code,
                 "shop_status": shop.approval_status
             } if shop else None,
-            "access_granted": (
-                user.approval_status == "APPROVED"
-                and (
-                    user.role == "OWNER"
-                    or (
-                        shop is not None
-                        and shop.approval_status == "APPROVED"
-                    )
-                )
-            )
+           "access_granted": (
+    user.approval_status == "APPROVED"
+    and (
+        user.role == "OWNER"
+        or (
+            shop is not None
+            and shop.approval_status == "APPROVED"
+        )
+    )
+)   
         }
     }

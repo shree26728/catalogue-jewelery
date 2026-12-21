@@ -932,6 +932,7 @@ def validate_duplicate_keywords(keywords: list):
     return errors
 
 
+
 def validate_bulk_workbook(db: Session, file_content: bytes):
     """
     Complete validation for Product Bulk Upload.
@@ -944,6 +945,7 @@ def validate_bulk_workbook(db: Session, file_content: bytes):
 
     products = workbook_data["products"]
     variants = workbook_data["variants"]
+    keywords = workbook_data["keywords"]
 
     all_errors = []
 
@@ -951,11 +953,7 @@ def validate_bulk_workbook(db: Session, file_content: bytes):
     # Helper: attach worksheet and product information
     # --------------------------------------------------
 
-    def add_errors(
-        errors,
-        sheet_name,
-        product_id=None,
-    ):
+    def add_errors(errors, sheet_name, product_id=None):
         formatted_errors = []
 
         for error in errors:
@@ -990,6 +988,16 @@ def validate_bulk_workbook(db: Session, file_content: bytes):
         variants,
     )
 
+    # Keyword validations
+    keyword_reference_errors = validate_keyword_product_references(
+        products,
+        keywords,
+    )
+
+    duplicate_keyword_errors = validate_duplicate_keywords(
+        keywords,
+    )
+
     # --------------------------------------------------
     # Step 2: Group products by Product_ID
     # --------------------------------------------------
@@ -997,7 +1005,6 @@ def validate_bulk_workbook(db: Session, file_content: bytes):
     product_groups = {}
 
     for item in products:
-
         product_id = normalize_product_id(
             item["data"].get("Product_ID")
         )
@@ -1005,7 +1012,7 @@ def validate_bulk_workbook(db: Session, file_content: bytes):
         if product_id:
             product_groups.setdefault(
                 product_id,
-                []
+                [],
             ).append(item)
 
     # --------------------------------------------------
@@ -1016,8 +1023,8 @@ def validate_bulk_workbook(db: Session, file_content: bytes):
 
     for product_id, product_rows in product_groups.items():
 
-        # Duplicate IDs are invalid, so do not treat
-        # either row as a valid product.
+        # Duplicate IDs are invalid.
+        # Do not treat either row as a valid product.
         if len(product_rows) > 1:
             continue
 
@@ -1028,6 +1035,7 @@ def validate_bulk_workbook(db: Session, file_content: bytes):
 
         product_errors = []
 
+        # Validate product master codes
         resolved_data, master_errors = validate_product_master_codes(
             db,
             raw_data,
@@ -1042,7 +1050,7 @@ def validate_bulk_workbook(db: Session, file_content: bytes):
             )
         )
 
-        # Validate category-based product defaults.
+        # Validate category-based product defaults
         category_id = resolved_data.get("category_id")
 
         if category_id is not None:
@@ -1062,7 +1070,7 @@ def validate_bulk_workbook(db: Session, file_content: bytes):
                 )
             )
 
-        # Validate product weights.
+        # Validate product weights
         weight_values, weight_errors = validate_weight_values(
             raw_data,
             row_number,
@@ -1138,9 +1146,11 @@ def validate_bulk_workbook(db: Session, file_content: bytes):
 
         variant_errors = []
 
-        # Attach cross-worksheet reference errors.
+        # Attach cross-worksheet reference errors
         for error in reference_errors:
+
             if error["row_number"] == row_number:
+
                 variant_errors.extend(
                     add_errors(
                         [error],
@@ -1149,9 +1159,11 @@ def validate_bulk_workbook(db: Session, file_content: bytes):
                     )
                 )
 
-        # Attach duplicate variant combination errors.
+        # Attach duplicate variant combination errors
         for error in duplicate_variant_errors:
+
             if error["row_number"] == row_number:
+
                 variant_errors.extend(
                     add_errors(
                         [error],
@@ -1162,8 +1174,7 @@ def validate_bulk_workbook(db: Session, file_content: bytes):
 
         parent_product = validated_products.get(product_id)
 
-        # Do not validate attribute codes without a valid
-        # parent product category.
+        # Validate variant attributes using parent category
         if parent_product:
 
             category_id = parent_product[
@@ -1195,7 +1206,7 @@ def validate_bulk_workbook(db: Session, file_content: bytes):
         else:
             resolved_variant_data = {}
 
-        # Validate variant weights.
+        # Validate variant weights
         weight_values, weight_errors = validate_weight_values(
             raw_data,
             row_number,
@@ -1224,6 +1235,7 @@ def validate_bulk_workbook(db: Session, file_content: bytes):
     # --------------------------------------------------
 
     for error in duplicate_product_errors:
+
         add_errors(
             [error],
             "Products",
@@ -1231,11 +1243,41 @@ def validate_bulk_workbook(db: Session, file_content: bytes):
         )
 
     # --------------------------------------------------
+    # Step 6.1: Attach keyword validation errors
+    # --------------------------------------------------
+
+    all_keyword_errors = (
+        keyword_reference_errors + duplicate_keyword_errors
+    )
+
+    for error in all_keyword_errors:
+
+        error_product_id = normalize_product_id(
+            error.get("product_id")
+        )
+
+        formatted_errors = add_errors(
+            [error],
+            "Keywords",
+            error_product_id,
+        )
+
+        # A keyword error also makes its parent product invalid.
+        if error_product_id in validated_products:
+
+            validated_products[error_product_id]["errors"].extend(
+                formatted_errors
+            )
+
+    # --------------------------------------------------
     # Step 7: Final validation result
     # --------------------------------------------------
 
-    # A product group is valid only when its product row
-    # and every associated variant row are valid.
+    # A product group is valid only when:
+    # 1. Product row has no errors.
+    # 2. At least one variant exists.
+    # 3. Every associated variant is valid.
+    # 4. Its keyword rows have no errors.
 
     product_results = []
 
@@ -1261,6 +1303,10 @@ def validate_bulk_workbook(db: Session, file_content: bytes):
             "variants": related_variants,
             "is_valid": group_valid,
         })
+
+    # --------------------------------------------------
+    # Step 8: Return complete validation result
+    # --------------------------------------------------
 
     return {
         "total_products": len(products),

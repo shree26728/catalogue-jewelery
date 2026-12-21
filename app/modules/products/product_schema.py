@@ -134,3 +134,62 @@ class ProductResponse(BaseModel):
     variants: list[ProductVariantResponse]
 
     model_config = ConfigDict(from_attributes=True)
+
+from pydantic import BaseModel, ConfigDict
+from decimal import Decimal
+
+
+class DashboardCard(BaseModel):
+    id: int
+    code: str
+    name: str
+    product_count: int
+
+
+class ProductDashboardResponse(BaseModel):
+    total_products: int
+    metals: list[DashboardCard]
+    projects: list[DashboardCard]
+    categories: list[DashboardCard]
+
+
+
+class ProductDashboardItem(BaseModel):
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    product_id: str
+
+    metal_id: int
+    metal_name: str
+
+    project_id: int
+    project_name: str
+
+    category_id: int
+    category_name: str
+
+    subcategory_id: int
+    subcategory_name: str
+
+    default_gross_weight: Decimal
+    default_net_weight: Decimal
+    wastage: Decimal
+
+    variant_count: int
+    is_active: bool
+
+
+class ProductDashboardPagination(BaseModel):
+    page: int
+    page_size: int
+    total_records: int
+    total_pages: int
+    has_next: bool
+    has_previous: bool
+
+
+class ProductDashboardProductsResponse(BaseModel):
+    pagination: ProductDashboardPagination
+    products: list[ProductDashboardItem]

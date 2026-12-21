@@ -3,11 +3,24 @@ from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
+import math
+
+from sqlalchemy import select, func
 
 from app.modules.products.product import Product
 from app.modules.products.product_variant import ProductVariant
 from app.modules.products.product_schema import ProductCreate
-
+from app.modules.master.master import (
+    Metal,
+    Project,
+    Category,
+)
+from app.modules.master.master import (
+    Metal,
+    Project,
+    Category,
+    Subcategory,
+)
 from app.modules.master.master import (
     Metal,
     Project,
@@ -482,3 +495,316 @@ def get_product_by_id(
         )
 
     return product
+
+
+# --------------------------------------------------
+# PRODUCT DASHBOARD - COMMON FILTERS
+# --------------------------------------------------
+
+
+
+def get_dashboard_product_filters(
+    metal_id=None,
+    project_id=None,
+    category_id=None,
+):
+    filters = [
+        Product.is_active.is_(True)
+    ]
+
+    if metal_id is not None:
+        filters.append(
+            Product.metal_id == metal_id
+        )
+
+    if project_id is not None:
+        filters.append(
+            Product.project_id == project_id
+        )
+
+    if category_id is not None:
+        filters.append(
+            Product.category_id == category_id
+        )
+
+    return filters
+
+# --------------------------------------------------
+# PRODUCT DASHBOARD - MASTER CARD COUNTS
+# --------------------------------------------------
+
+
+
+def get_dashboard_master_counts(
+    db: Session,
+    master_model,
+    product_field,
+    filters,
+):
+    join_conditions = [
+        product_field == master_model.id,
+        Product.is_active.is_(True),
+        *filters,
+    ]
+
+    statement = (
+        select(
+            master_model.id.label("id"),
+            master_model.code.label("code"),
+            master_model.name.label("name"),
+            func.count(Product.id).label("product_count"),
+        )
+        .select_from(master_model)
+        .outerjoin(
+            Product,
+            and_(*join_conditions),
+        )
+        .where(
+            master_model.is_active.is_(True)
+        )
+        .group_by(
+            master_model.id,
+            master_model.code,
+            master_model.name,
+        )
+        .order_by(master_model.name.asc())
+    )
+
+    rows = db.execute(statement).all()
+
+    return [
+        {
+            "id": row.id,
+            "code": row.code,
+            "name": row.name,
+            "product_count": row.product_count,
+        }
+        for row in rows
+    ]
+
+# --------------------------------------------------
+# PRODUCT DASHBOARD - SUMMARY
+# --------------------------------------------------
+
+
+from sqlalchemy import select, func, and_
+
+
+def get_product_dashboard(
+    db: Session,
+    metal_id=None,
+    project_id=None,
+):
+    # -----------------------------------------
+    # 1. TOTAL PRODUCT COUNT
+    # -----------------------------------------
+
+    total_filters = [
+        Product.is_active.is_(True)
+    ]
+
+    if metal_id is not None:
+        total_filters.append(
+            Product.metal_id == metal_id
+        )
+
+    if project_id is not None:
+        total_filters.append(
+            Product.project_id == project_id
+        )
+
+    total_products = db.scalar(
+        select(func.count(Product.id))
+        .where(*total_filters)
+    ) or 0
+
+    # -----------------------------------------
+    # 2. METALS
+    # Always show all active metals.
+    # -----------------------------------------
+
+    metals = get_dashboard_master_counts(
+        db=db,
+        master_model=Metal,
+        product_field=Product.metal_id,
+        filters=[],
+    )
+
+    # -----------------------------------------
+    # 3. PROJECTS
+    # Filter counts only by selected metal.
+    # -----------------------------------------
+
+    project_filters = []
+
+    if metal_id is not None:
+        project_filters.append(
+            Product.metal_id == metal_id
+        )
+
+    projects = get_dashboard_master_counts(
+        db=db,
+        master_model=Project,
+        product_field=Product.project_id,
+        filters=project_filters,
+    )
+
+    # -----------------------------------------
+    # 4. CATEGORIES
+    # Filter counts by selected metal + project.
+    # -----------------------------------------
+
+    category_filters = []
+
+    if metal_id is not None:
+        category_filters.append(
+            Product.metal_id == metal_id
+        )
+
+    if project_id is not None:
+        category_filters.append(
+            Product.project_id == project_id
+        )
+
+    categories = get_dashboard_master_counts(
+        db=db,
+        master_model=Category,
+        product_field=Product.category_id,
+        filters=category_filters,
+    )
+
+    return {
+        "total_products": total_products,
+        "metals": metals,
+        "projects": projects,
+        "categories": categories,
+    }
+
+
+# --------------------------------------------------
+# PRODUCT DASHBOARD - PAGINATED PRODUCTS
+# --------------------------------------------------
+
+
+def get_dashboard_products(
+    db: Session,
+    metal_id: int | None = None,
+    project_id: int | None = None,
+    category_id: int | None = None,
+    search: str | None = None,
+    page: int = 1,
+    page_size: int = 10,
+):
+
+    filters = get_dashboard_product_filters(
+        metal_id=metal_id,
+        project_id=project_id,
+        category_id=category_id,
+    )
+
+    # Product ID search
+    if search and search.strip():
+        filters.append(
+            Product.product_id.ilike(
+                f"%{search.strip()}%"
+            )
+        )
+
+    # Total filtered products
+    total_records = db.scalar(
+        select(func.count(Product.id)).where(*filters)
+    ) or 0
+
+    total_pages = math.ceil(
+        total_records / page_size
+    )
+
+    offset = (page - 1) * page_size
+
+    # Count variants without joining them into
+    # the main product query.
+    variant_count = (
+        select(func.count(ProductVariant.id))
+        .where(
+            ProductVariant.product_id == Product.id
+        )
+        .correlate(Product)
+        .scalar_subquery()
+    )
+
+    # Product query with master names
+    statement = (
+        select(
+            Product,
+            variant_count.label("variant_count"),
+            Metal.name.label("metal_name"),
+            Project.name.label("project_name"),
+            Category.name.label("category_name"),
+            Subcategory.name.label("subcategory_name"),
+        )
+        .join(
+            Metal,
+            Product.metal_id == Metal.id,
+        )
+        .join(
+            Project,
+            Product.project_id == Project.id,
+        )
+        .join(
+            Category,
+            Product.category_id == Category.id,
+        )
+        .join(
+            Subcategory,
+            Product.subcategory_id == Subcategory.id,
+        )
+        .where(*filters)
+        .order_by(Product.id.desc())
+        .offset(offset)
+        .limit(page_size)
+    )
+
+    results = db.execute(statement).all()
+
+    products = []
+
+    for row in results:
+
+        product = row[0]
+        count = row.variant_count
+
+        products.append({
+            "id": product.id,
+            "product_id": product.product_id,
+
+            "metal_id": product.metal_id,
+            "metal_name": row.metal_name,
+
+            "project_id": product.project_id,
+            "project_name": row.project_name,
+
+            "category_id": product.category_id,
+            "category_name": row.category_name,
+
+            "subcategory_id": product.subcategory_id,
+            "subcategory_name": row.subcategory_name,
+
+            "default_gross_weight": product.default_gross_weight,
+            "default_net_weight": product.default_net_weight,
+            "wastage": product.wastage,
+
+            "variant_count": count,
+            "is_active": product.is_active,
+        })
+
+    return {
+        "pagination": {
+            "page": page,
+            "page_size": page_size,
+            "total_records": total_records,
+            "total_pages": total_pages,
+            "has_next": page < total_pages,
+            "has_previous": page > 1,
+        },
+        "products": products,
+    }

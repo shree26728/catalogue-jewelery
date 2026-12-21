@@ -305,6 +305,13 @@ class User(Base):
         back_populates="performed_by_user",
         foreign_keys="ApprovalHistory.performed_by",
     )
+    cart: Mapped["Cart | None"] = relationship(
+        "Cart",
+        back_populates="user",
+        uselist=False,
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
 
 
 class ApprovalHistory(Base):

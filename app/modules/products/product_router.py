@@ -5,7 +5,9 @@ from fastapi import (
     UploadFile,
     File,
     HTTPException,
+    Query,
 )
+
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -14,11 +16,15 @@ from app.modules.products.product_service import (
     create_product,
     get_products,
     get_product_by_id,
+    get_product_dashboard,
+    get_dashboard_products,
 )
 
 from app.modules.products.product_schema import (
     ProductCreate,
     ProductResponse,
+    ProductDashboardResponse,
+    ProductDashboardProductsResponse,
 )
 
 from app.modules.products.bulk_upload.bulk_schema import (
@@ -33,10 +39,76 @@ from app.modules.users.dependencies import require_roles
 from app.modules.users.models import User
 
 
+# --------------------------------------------------
+# ROUTER DECLARATION
+# --------------------------------------------------
+
 router = APIRouter(
     prefix="/api/products",
     tags=["Products"]
 )
+
+
+# --------------------------------------------------
+# PRODUCT DASHBOARD SUMMARY
+# OWNER, SHOP_ADMIN, STAFF
+# --------------------------------------------------
+
+@router.get(
+    "/dashboard",
+    response_model=ProductDashboardResponse,
+)
+def product_dashboard(
+    metal_id: int | None = Query(None, ge=1),
+    project_id: int | None = Query(None, ge=1),
+
+    db: Session = Depends(get_db),
+
+    current_user: User = Depends(
+        require_roles("OWNER", "SHOP_ADMIN", "STAFF")
+    ),
+):
+    return get_product_dashboard(
+        db=db,
+        metal_id=metal_id,
+        project_id=project_id,
+    )
+
+
+# --------------------------------------------------
+# PRODUCT DASHBOARD - PAGINATED PRODUCTS
+# OWNER, SHOP_ADMIN, STAFF
+# --------------------------------------------------
+
+@router.get(
+    "/dashboard/products",
+    response_model=ProductDashboardProductsResponse,
+)
+def product_dashboard_products(
+    metal_id: int | None = Query(None, ge=1),
+    project_id: int | None = Query(None, ge=1),
+    category_id: int | None = Query(None, ge=1),
+
+    search: str | None = Query(None),
+
+    page: int = Query(1, ge=1),
+    page_size: int = Query(10, ge=1, le=100),
+
+    db: Session = Depends(get_db),
+
+    current_user: User = Depends(
+        require_roles("OWNER", "SHOP_ADMIN", "STAFF")
+    ),
+):
+    return get_dashboard_products(
+        db=db,
+        metal_id=metal_id,
+        project_id=project_id,
+        category_id=category_id,
+        search=search,
+        page=page,
+        page_size=page_size,
+    )
 
 
 # --------------------------------------------------
@@ -46,65 +118,20 @@ router = APIRouter(
 
 @router.get("/", response_model=list[ProductResponse])
 def list_products(
-    skip: int = 0,
-    limit: int = 20,
+    skip: int = Query(0, ge=0),
+    limit: int = Query(20, ge=1, le=100),
+
     db: Session = Depends(get_db),
+
     current_user: User = Depends(
         require_roles("OWNER", "SHOP_ADMIN", "STAFF")
     ),
 ):
-    if skip < 0:
-        raise HTTPException(
-            status_code=400,
-            detail="Skip cannot be negative",
-        )
-
-    if limit < 1 or limit > 100:
-        raise HTTPException(
-            status_code=400,
-            detail="Limit must be between 1 and 100",
-        )
-
     return get_products(
         db=db,
         skip=skip,
         limit=limit,
     )
-
-
-# --------------------------------------------------
-# GET PRODUCT BY DATABASE ID
-# OWNER, SHOP_ADMIN, STAFF
-# --------------------------------------------------
-
-@router.get("/{product_db_id}", response_model=ProductResponse)
-def retrieve_product(
-    product_db_id: int,
-    db: Session = Depends(get_db),
-    current_user: User = Depends(
-        require_roles("OWNER", "SHOP_ADMIN", "STAFF")
-    ),
-):
-    return get_product_by_id(
-        db=db,
-        product_db_id=product_db_id,
-    )
-
-
-# --------------------------------------------------
-# CREATE PRODUCT
-# OWNER ONLY
-# --------------------------------------------------
-
-@router.post("/", response_model=ProductResponse)
-def add_product(
-    data: ProductCreate,
-    db: Session = Depends(get_db),
-    current_user: User = Depends(
-        require_roles("OWNER")
-    ),
-):
-    return create_product(db, data)
 
 
 # --------------------------------------------------
@@ -115,7 +142,9 @@ def add_product(
 @router.post("/preview", response_model=BulkPreviewResponse)
 def preview_product_bulk_upload(
     file: UploadFile = File(...),
+
     db: Session = Depends(get_db),
+
     current_user: User = Depends(
         require_roles("OWNER")
     ),
@@ -163,3 +192,42 @@ def preview_product_bulk_upload(
         invalid_variants=invalid_variants,
         errors=result["errors"]
     )
+
+
+# --------------------------------------------------
+# GET PRODUCT BY DATABASE ID
+# OWNER, SHOP_ADMIN, STAFF
+# --------------------------------------------------
+
+@router.get("/{product_db_id}", response_model=ProductResponse)
+def retrieve_product(
+    product_db_id: int,
+
+    db: Session = Depends(get_db),
+
+    current_user: User = Depends(
+        require_roles("OWNER", "SHOP_ADMIN", "STAFF")
+    ),
+):
+    return get_product_by_id(
+        db=db,
+        product_db_id=product_db_id,
+    )
+
+
+# --------------------------------------------------
+# CREATE PRODUCT
+# OWNER ONLY
+# --------------------------------------------------
+
+@router.post("/", response_model=ProductResponse)
+def add_product(
+    data: ProductCreate,
+
+    db: Session = Depends(get_db),
+
+    current_user: User = Depends(
+        require_roles("OWNER")
+    ),
+):
+    return create_product(db, data)
