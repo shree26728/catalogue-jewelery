@@ -21,6 +21,7 @@ from app.modules.master.gender_router import router as gender_router
 from app.modules.master.uom_router import router as uom_router
 from app.modules.users.auth_router import router as auth_router
 from app.modules.cart.router import router as cart_router
+from app.modules.orders.router import router as order_router
 
 from app.modules.users.routers import router as users_router
 app = FastAPI(
@@ -51,6 +52,7 @@ app.include_router(users_router)
 app.include_router(auth_router)
 app.include_router(collection_router)
 app.include_router(cart_router)
+app.include_router(order_router)
 
 @app.get("/")
 def home():
