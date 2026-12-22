@@ -1,0 +1,6072 @@
+{
+  "info": {
+    "name": "ECAT Jewellery API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Start with Health. Set baseUrl without a trailing slash. Set firebaseIdToken locally to a Firebase ID token without the Bearer prefix. Use the appropriate account for each role. Replace example IDs with existing records, and match registration details to your account. Use Bulk uploads to download the template. Run requests individually. Write requests can change records and approvals. Saved responses illustrate sample data. IDs are placeholders. The workbook needs matching master codes. Select ECAT-sample.xlsx manually if Postman cannot locate the file. Employee approval and rejection are alternative actions."
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{firebaseIdToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:18123",
+      "type": "string"
+    },
+    {
+      "key": "firebaseIdToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "shop_code",
+      "value": "SHOP-AB1234",
+      "type": "string"
+    },
+    {
+      "key": "metal_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "project_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "product_type_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "category_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "subcategory_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "collection_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "subcollection_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "gender_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "uom_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "carat_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "color_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "size_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "style_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "product_db_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "employee_id",
+      "value": "87c8df32-e224-4da0-9c55-8130aa630a02",
+      "type": "string"
+    },
+    {
+      "key": "shop_id",
+      "value": "87c8df32-e224-4da0-9c55-8130aa630a01",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Users Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "health"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Users Health",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/users/health",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "health"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Users Health",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Users module is working\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Home",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Home",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    ""
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Home",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Ecommerce API is running\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Health Check",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/health",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "health"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Health Check",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"status\": \"healthy\",\n  \"database\": \"connected\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "me"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Return the authenticated and approved user's profile."
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/auth/me",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "me"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Return the authenticated and approved user's profile."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"User authenticated successfully\",\n  \"data\": {\n    \"id\": \"87c8df32-e224-4da0-9c55-8130aa630a02\",\n    \"firebase_uid\": \"demoStaffUid\",\n    \"full_name\": \"Mira Shah\",\n    \"email\": \"mira@example.com\",\n    \"mobile_number\": \"+919876543211\",\n    \"role\": \"STAFF\",\n    \"approval_status\": \"APPROVED\",\n    \"shop_id\": \"87c8df32-e224-4da0-9c55-8130aa630a01\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Registration Status",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/auth/registration-status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "registration-status"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Check registration and approval status.\nAccessible to pending, approved and rejected users."
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/auth/registration-status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "auth",
+                    "registration-status"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Check registration and approval status.\nAccessible to pending, approved and rejected users."
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Registration status retrieved successfully\",\n  \"data\": {\n    \"user_id\": \"87c8df32-e224-4da0-9c55-8130aa630a02\",\n    \"full_name\": \"Mira Shah\",\n    \"email\": \"mira@example.com\",\n    \"role\": \"STAFF\",\n    \"user_status\": \"APPROVED\",\n    \"rejection_reason\": null,\n    \"shop\": {\n      \"shop_id\": \"87c8df32-e224-4da0-9c55-8130aa630a01\",\n      \"shop_name\": \"Sample Jewels\",\n      \"shop_code\": \"SHOP-AB1234\",\n      \"shop_status\": \"APPROVED\"\n    },\n    \"access_granted\": true\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Shops",
+      "item": [
+        {
+          "name": "Register Shop",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/shops/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "shops",
+                "register"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Register Shop",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"mobile_number\": \"+919876543210\",\n  \"shop_name\": \"Sample Jewels\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/users/shops/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "shops",
+                    "register"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Register Shop",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"full_name\": \"Asha Rao\",\n  \"email\": \"asha@example.com\",\n  \"mobile_number\": \"+919876543210\",\n  \"shop_name\": \"Sample Jewels\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Shop registration submitted successfully. Awaiting Main Owner approval.\",\n  \"data\": {\n    \"user_id\": \"87c8df32-e224-4da0-9c55-8130aa630a03\",\n    \"role\": \"SHOP_ADMIN\",\n    \"full_name\": \"Asha Rao\",\n    \"email\": \"asha@example.com\",\n    \"mobile_number\": \"+919876543210\",\n    \"shop_id\": \"87c8df32-e224-4da0-9c55-8130aa630a01\",\n    \"shop_name\": \"Sample Jewels\",\n    \"shop_code\": null,\n    \"shop_status\": \"PENDING\",\n    \"user_status\": \"PENDING\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Approve Shop",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/shops/{{shop_id}}/approve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "shops",
+                "{{shop_id}}",
+                "approve"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Approve Shop",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"remarks\": \"Registration verified\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/users/shops/{{shop_id}}/approve",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "shops",
+                    "{{shop_id}}",
+                    "approve"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Approve Shop",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"remarks\": \"Registration verified\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Shop and its Shop Admin approved successfully\",\n  \"data\": {\n    \"shop_id\": \"87c8df32-e224-4da0-9c55-8130aa630a01\",\n    \"shop_name\": \"Sample Jewels\",\n    \"shop_code\": \"SHOP-AB1234\",\n    \"shop_status\": \"APPROVED\",\n    \"shop_admin_id\": \"87c8df32-e224-4da0-9c55-8130aa630a03\",\n    \"shop_admin_name\": \"Asha Rao\",\n    \"shop_admin_status\": \"APPROVED\",\n    \"approved_at\": \"2026-12-21T09:30:00Z\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "item": [
+        {
+          "name": "Get Employees",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/employees",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "employees"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Get Employees"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/users/employees",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "employees"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Get Employees"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Employees retrieved successfully\",\n  \"total_employees\": 1,\n  \"data\": [\n    {\n      \"user_id\": \"87c8df32-e224-4da0-9c55-8130aa630a02\",\n      \"role\": \"STAFF\",\n      \"full_name\": \"Mira Shah\",\n      \"email\": \"mira@example.com\",\n      \"mobile_number\": \"+919876543211\",\n      \"shop_id\": \"87c8df32-e224-4da0-9c55-8130aa630a01\",\n      \"approval_status\": \"PENDING\",\n      \"created_at\": \"2026-12-21T09:30:00Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Approve Employee",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/employees/{{employee_id}}/approve",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "employees",
+                "{{employee_id}}",
+                "approve"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Approve Employee"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/users/employees/{{employee_id}}/approve",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "employees",
+                    "{{employee_id}}",
+                    "approve"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Approve Employee"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Employee approved successfully\",\n  \"data\": {\n    \"user_id\": \"87c8df32-e224-4da0-9c55-8130aa630a02\",\n    \"full_name\": \"Mira Shah\",\n    \"role\": \"STAFF\",\n    \"approval_status\": \"APPROVED\",\n    \"approved_by\": \"87c8df32-e224-4da0-9c55-8130aa630a03\",\n    \"approved_at\": \"2026-12-21T09:30:00Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Reject Employee",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/employees/{{employee_id}}/reject",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "employees",
+                "{{employee_id}}",
+                "reject"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Reject Employee",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Incomplete registration details\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/users/employees/{{employee_id}}/reject",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "employees",
+                    "{{employee_id}}",
+                    "reject"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Reject Employee",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"reason\": \"Incomplete registration details\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Employee rejected successfully\",\n  \"data\": {\n    \"user_id\": \"87c8df32-e224-4da0-9c55-8130aa630a02\",\n    \"full_name\": \"Mira Shah\",\n    \"role\": \"STAFF\",\n    \"approval_status\": \"REJECTED\",\n    \"rejected_by\": \"87c8df32-e224-4da0-9c55-8130aa630a03\",\n    \"rejected_at\": \"2026-12-21T09:30:00Z\",\n    \"rejection_reason\": \"Incomplete registration details\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Register Employee",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/users/employees/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users",
+                "employees",
+                "register"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Register Employee",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Mira Shah\",\n  \"email\": \"mira@example.com\",\n  \"mobile_number\": \"+919876543211\",\n  \"shop_code\": \"{{shop_code}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/users/employees/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "users",
+                    "employees",
+                    "register"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Register Employee",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"full_name\": \"Mira Shah\",\n  \"email\": \"mira@example.com\",\n  \"mobile_number\": \"+919876543211\",\n  \"shop_code\": \"{{shop_code}}\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Employee registration submitted successfully. Awaiting Shop Admin approval.\",\n  \"data\": {\n    \"user_id\": \"87c8df32-e224-4da0-9c55-8130aa630a02\",\n    \"role\": \"STAFF\",\n    \"full_name\": \"Mira Shah\",\n    \"email\": \"mira@example.com\",\n    \"mobile_number\": \"+919876543211\",\n    \"shop_id\": \"87c8df32-e224-4da0-9c55-8130aa630a01\",\n    \"shop_name\": \"Sample Jewels\",\n    \"shop_code\": \"SHOP-AB1234\",\n    \"user_status\": \"PENDING\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "List Products",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/products/?skip=0&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "skip",
+                  "value": "0",
+                  "disabled": false
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [],
+            "description": "List Products"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/products/?skip=0&limit=20",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "skip",
+                      "value": "0",
+                      "disabled": false
+                    },
+                    {
+                      "key": "limit",
+                      "value": "20",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "description": "List Products"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"product_id\": \"RNG001\",\n    \"metal_id\": 1,\n    \"project_id\": 1,\n    \"product_type_id\": 1,\n    \"category_id\": 1,\n    \"subcategory_id\": 1,\n    \"collection_id\": 1,\n    \"subcollection_id\": 1,\n    \"gender_id\": 1,\n    \"uom_id\": 1,\n    \"default_carat_id\": 1,\n    \"default_color_id\": 1,\n    \"default_size_id\": 1,\n    \"default_style_id\": 1,\n    \"default_gross_weight\": \"5.25\",\n    \"default_net_weight\": \"5.00\",\n    \"wastage\": \"3.50\",\n    \"keywords\": [\n      \"gold\",\n      \"ring\"\n    ],\n    \"is_active\": true,\n    \"id\": 1,\n    \"variants\": [\n      {\n        \"id\": 1,\n        \"product_id\": 1,\n        \"carat_id\": 1,\n        \"color_id\": 1,\n        \"size_id\": 1,\n        \"style_id\": 1,\n        \"gross_weight\": \"5.25\",\n        \"net_weight\": \"5.00\"\n      }\n    ]\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Add Product",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/products/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                ""
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Add Product",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": \"RNG001\",\n  \"metal_id\": {{metal_id}},\n  \"project_id\": {{project_id}},\n  \"product_type_id\": {{product_type_id}},\n  \"category_id\": {{category_id}},\n  \"subcategory_id\": {{subcategory_id}},\n  \"collection_id\": {{collection_id}},\n  \"subcollection_id\": {{subcollection_id}},\n  \"gender_id\": {{gender_id}},\n  \"uom_id\": {{uom_id}},\n  \"default_carat_id\": {{carat_id}},\n  \"default_color_id\": {{color_id}},\n  \"default_size_id\": {{size_id}},\n  \"default_style_id\": {{style_id}},\n  \"default_gross_weight\": 5.25,\n  \"default_net_weight\": 5.0,\n  \"wastage\": 3.5,\n  \"keywords\": [\n    \"gold\",\n    \"ring\"\n  ],\n  \"is_active\": true,\n  \"initial_variant\": {\n    \"carat_id\": {{carat_id}},\n    \"color_id\": {{color_id}},\n    \"size_id\": {{size_id}},\n    \"style_id\": {{style_id}},\n    \"gross_weight\": 5.25,\n    \"net_weight\": 5.0\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/products/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    ""
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Add Product",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"product_id\": \"RNG001\",\n  \"metal_id\": {{metal_id}},\n  \"project_id\": {{project_id}},\n  \"product_type_id\": {{product_type_id}},\n  \"category_id\": {{category_id}},\n  \"subcategory_id\": {{subcategory_id}},\n  \"collection_id\": {{collection_id}},\n  \"subcollection_id\": {{subcollection_id}},\n  \"gender_id\": {{gender_id}},\n  \"uom_id\": {{uom_id}},\n  \"default_carat_id\": {{carat_id}},\n  \"default_color_id\": {{color_id}},\n  \"default_size_id\": {{size_id}},\n  \"default_style_id\": {{style_id}},\n  \"default_gross_weight\": 5.25,\n  \"default_net_weight\": 5.0,\n  \"wastage\": 3.5,\n  \"keywords\": [\n    \"gold\",\n    \"ring\"\n  ],\n  \"is_active\": true,\n  \"initial_variant\": {\n    \"carat_id\": {{carat_id}},\n    \"color_id\": {{color_id}},\n    \"size_id\": {{size_id}},\n    \"style_id\": {{style_id}},\n    \"gross_weight\": 5.25,\n    \"net_weight\": 5.0\n  }\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"product_id\": \"RNG001\",\n  \"metal_id\": 1,\n  \"project_id\": 1,\n  \"product_type_id\": 1,\n  \"category_id\": 1,\n  \"subcategory_id\": 1,\n  \"collection_id\": 1,\n  \"subcollection_id\": 1,\n  \"gender_id\": 1,\n  \"uom_id\": 1,\n  \"default_carat_id\": 1,\n  \"default_color_id\": 1,\n  \"default_size_id\": 1,\n  \"default_style_id\": 1,\n  \"default_gross_weight\": \"5.25\",\n  \"default_net_weight\": \"5.00\",\n  \"wastage\": \"3.50\",\n  \"keywords\": [\n    \"gold\",\n    \"ring\"\n  ],\n  \"is_active\": true,\n  \"id\": 1,\n  \"variants\": [\n    {\n      \"id\": 1,\n      \"product_id\": 1,\n      \"carat_id\": 1,\n      \"color_id\": 1,\n      \"size_id\": 1,\n      \"style_id\": 1,\n      \"gross_weight\": \"5.25\",\n      \"net_weight\": \"5.00\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Retrieve Product",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/products/{{product_db_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{product_db_id}}"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Retrieve Product"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/products/{{product_db_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "{{product_db_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Retrieve Product"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"product_id\": \"RNG001\",\n  \"metal_id\": 1,\n  \"project_id\": 1,\n  \"product_type_id\": 1,\n  \"category_id\": 1,\n  \"subcategory_id\": 1,\n  \"collection_id\": 1,\n  \"subcollection_id\": 1,\n  \"gender_id\": 1,\n  \"uom_id\": 1,\n  \"default_carat_id\": 1,\n  \"default_color_id\": 1,\n  \"default_size_id\": 1,\n  \"default_style_id\": 1,\n  \"default_gross_weight\": \"5.25\",\n  \"default_net_weight\": \"5.00\",\n  \"wastage\": \"3.50\",\n  \"keywords\": [\n    \"gold\",\n    \"ring\"\n  ],\n  \"is_active\": true,\n  \"id\": 1,\n  \"variants\": [\n    {\n      \"id\": 1,\n      \"product_id\": 1,\n      \"carat_id\": 1,\n      \"color_id\": 1,\n      \"size_id\": 1,\n      \"style_id\": 1,\n      \"gross_weight\": \"5.25\",\n      \"net_weight\": \"5.00\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Preview Product Bulk Upload",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/products/preview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "preview"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Preview Product Bulk Upload\nSelect a completed .xlsx template in Body → form-data → file. Use ECAT-sample.xlsx from the Postman working directory. Create matching master records first.",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "ECAT-sample.xlsx"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/products/preview",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "preview"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Preview Product Bulk Upload\nSelect a completed .xlsx template in Body → form-data → file. Use ECAT-sample.xlsx from the Postman working directory. Create matching master records first.",
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": "ECAT-sample.xlsx"
+                    }
+                  ]
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"total_products\": 1,\n  \"total_variants\": 1,\n  \"valid_products\": 1,\n  \"valid_variants\": 1,\n  \"invalid_products\": 0,\n  \"invalid_variants\": 0,\n  \"errors\": []\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bulk uploads",
+      "item": [
+        {
+          "name": "Download Product Template",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/products/bulk/template",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "bulk",
+                "template"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Download Product Template",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Excel download (headers only)",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/products/bulk/template",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "bulk",
+                    "template"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Download Product Template",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                },
+                {
+                  "key": "Content-Disposition",
+                  "value": "attachment; filename=\"Product_Bulk_Upload_Template.xlsx\""
+                }
+              ],
+              "body": ""
+            }
+          ]
+        },
+        {
+          "name": "Preview Product Bulk Upload",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/products/bulk/preview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "bulk",
+                "preview"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Preview Product Bulk Upload\nSelect a completed .xlsx template in Body → form-data → file. Use ECAT-sample.xlsx from the Postman working directory. Create matching master records first.",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "ECAT-sample.xlsx"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/products/bulk/preview",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "bulk",
+                    "preview"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Preview Product Bulk Upload\nSelect a completed .xlsx template in Body → form-data → file. Use ECAT-sample.xlsx from the Postman working directory. Create matching master records first.",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": "ECAT-sample.xlsx"
+                    }
+                  ]
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"total_products\": 1,\n  \"total_variants\": 1,\n  \"valid_products\": 1,\n  \"valid_variants\": 1,\n  \"invalid_products\": 0,\n  \"invalid_variants\": 0,\n  \"errors\": []\n}"
+            },
+            {
+              "name": "Local preview with missing master records",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/products/bulk/preview",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "products",
+                    "bulk",
+                    "preview"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Preview Product Bulk Upload\nSelect a completed .xlsx template in Body → form-data → file. Use ECAT-sample.xlsx from the Postman working directory. Create matching master records first.",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "file",
+                      "type": "file",
+                      "src": "ECAT-sample.xlsx"
+                    }
+                  ]
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"total_products\": 1,\n  \"total_variants\": 1,\n  \"valid_products\": 0,\n  \"invalid_products\": 1,\n  \"valid_variants\": 1,\n  \"invalid_variants\": 0,\n  \"errors\": [\n    {\n      \"sheet\": \"Products\",\n      \"row_number\": 2,\n      \"product_id\": \"RNG001\",\n      \"column\": \"Metal_Code\",\n      \"message\": \"Invalid or inactive master code: AU\"\n    },\n    {\n      \"sheet\": \"Products\",\n      \"row_number\": 2,\n      \"product_id\": \"RNG001\",\n      \"column\": \"Project_Code\",\n      \"message\": \"Invalid or inactive master code: SPR\"\n    },\n    {\n      \"sheet\": \"Products\",\n      \"row_number\": 2,\n      \"product_id\": \"RNG001\",\n      \"column\": \"Product_Type_Code\",\n      \"message\": \"Invalid or inactive master code: RNG\"\n    },\n    {\n      \"sheet\": \"Products\",\n      \"row_number\": 2,\n      \"product_id\": \"RNG001\",\n      \"column\": \"Category_Code\",\n      \"message\": \"Invalid or inactive master code: FNG\"\n    },\n    {\n      \"sheet\": \"Products\",\n      \"row_number\": 2,\n      \"product_id\": \"RNG001\",\n      \"column\": \"Subcategory_Code\",\n      \"message\": \"Invalid or inactive master code: SOL\"\n    },\n    {\n      \"sheet\": \"Products\",\n      \"row_number\": 2,\n      \"product_id\": \"RNG001\",\n      \"column\": \"Collection_Code\",\n      \"message\": \"Invalid or inactive master code: BRD\"\n    },\n    {\n      \"sheet\": \"Products\",\n      \"row_number\": 2,\n      \"product_id\": \"RNG001\",\n      \"column\": \"Subcollection_Code\",\n      \"message\": \"Invalid or inactive master code: CLS\"\n    },\n    {\n      \"sheet\": \"Products\",\n      \"row_number\": 2,\n      \"product_id\": \"RNG001\",\n      \"column\": \"Gender_Code\",\n      \"message\": \"Invalid or inactive master code: UNI\"\n    },\n    {\n      \"sheet\": \"Products\",\n      \"row_number\": 2,\n      \"product_id\": \"RNG001\",\n      \"column\": \"UOM_Code\",\n      \"message\": \"Invalid or inactive master code: PCS\"\n    },\n    {\n      \"sheet\": \"Products\",\n      \"row_number\": 2,\n      \"product_id\": \"RNG001\",\n      \"column\": \"Default_Carat_Code\",\n      \"message\": \"Invalid or inactive master code: K22\"\n    },\n    {\n      \"sheet\": \"Products\",\n      \"row_number\": 2,\n      \"product_id\": \"RNG001\",\n      \"column\": \"Default_Color_Code\",\n      \"message\": \"Invalid or inactive master code: YL\"\n    },\n    {\n      \"sheet\": \"Products\",\n      \"row_number\": 2,\n      \"product_id\": \"RNG001\",\n      \"column\": \"Default_Size_Code\",\n      \"message\": \"Invalid or inactive master code: S12\"\n    },\n    {\n      \"sheet\": \"Products\",\n      \"row_number\": 2,\n      \"product_id\": \"RNG001\",\n      \"column\": \"Default_Style_Code\",\n      \"message\": \"Invalid or inactive master code: VNT\"\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Masters / Metals",
+      "item": [
+        {
+          "name": "Create Metal",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/metals/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "metals",
+                ""
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Create Metal",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"AU\",\n  \"name\": \"Gold\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/metals/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "metals",
+                    ""
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Create Metal",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"AU\",\n  \"name\": \"Gold\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"AU\",\n  \"name\": \"Gold\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Metals",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/metals/?active_only=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "metals",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "active_only",
+                  "value": "true",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [],
+            "description": "Get Metals"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/metals/?active_only=true",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "metals",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "active_only",
+                      "value": "true",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "description": "Get Metals"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 1,\n    \"is_active\": true,\n    \"code\": \"AU\",\n    \"name\": \"Gold\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Metal",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/metals/{{metal_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "metals",
+                "{{metal_id}}"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Get Metal"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/metals/{{metal_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "metals",
+                    "{{metal_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Get Metal"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"AU\",\n  \"name\": \"Gold\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Metal",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/metals/{{metal_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "metals",
+                "{{metal_id}}"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Metal",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"AU\",\n  \"name\": \"Gold Plus\",\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/metals/{{metal_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "metals",
+                    "{{metal_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Metal",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"AU\",\n  \"name\": \"Gold Plus\",\n  \"is_active\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"AU\",\n  \"name\": \"Gold Plus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Deactivate Metal",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/metals/{{metal_id}}/deactivate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "metals",
+                "{{metal_id}}",
+                "deactivate"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Deactivate Metal"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/metals/{{metal_id}}/deactivate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "metals",
+                    "{{metal_id}}",
+                    "deactivate"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Deactivate Metal"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": false,\n  \"code\": \"AU\",\n  \"name\": \"Gold\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Masters / Projects",
+      "item": [
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/projects/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "projects",
+                ""
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Create Project",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"SPR\",\n  \"name\": \"Spring\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/projects/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "projects",
+                    ""
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Create Project",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"SPR\",\n  \"name\": \"Spring\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"SPR\",\n  \"name\": \"Spring\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Projects",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/projects/?active_only=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "projects",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "active_only",
+                  "value": "true",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [],
+            "description": "Get Projects"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/projects/?active_only=true",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "projects",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "active_only",
+                      "value": "true",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "description": "Get Projects"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 1,\n    \"is_active\": true,\n    \"code\": \"SPR\",\n    \"name\": \"Spring\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Project",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/projects/{{project_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "projects",
+                "{{project_id}}"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Get Project"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/projects/{{project_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "projects",
+                    "{{project_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Get Project"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"SPR\",\n  \"name\": \"Spring\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Project",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/projects/{{project_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "projects",
+                "{{project_id}}"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Project",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"SPR\",\n  \"name\": \"Spring Plus\",\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/projects/{{project_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "projects",
+                    "{{project_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Project",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"SPR\",\n  \"name\": \"Spring Plus\",\n  \"is_active\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"SPR\",\n  \"name\": \"Spring Plus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Deactivate Project",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/projects/{{project_id}}/deactivate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "projects",
+                "{{project_id}}",
+                "deactivate"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Deactivate Project"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/projects/{{project_id}}/deactivate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "projects",
+                    "{{project_id}}",
+                    "deactivate"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Deactivate Project"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": false,\n  \"code\": \"SPR\",\n  \"name\": \"Spring\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Masters / Product Types",
+      "item": [
+        {
+          "name": "Create Product Type",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/product-types/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "product-types",
+                ""
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Create Product Type",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"RNG\",\n  \"name\": \"Ring\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/product-types/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "product-types",
+                    ""
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Create Product Type",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"RNG\",\n  \"name\": \"Ring\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"RNG\",\n  \"name\": \"Ring\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Product Types",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/product-types/?active_only=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "product-types",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "active_only",
+                  "value": "true",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [],
+            "description": "Get Product Types"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/product-types/?active_only=true",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "product-types",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "active_only",
+                      "value": "true",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "description": "Get Product Types"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 1,\n    \"is_active\": true,\n    \"code\": \"RNG\",\n    \"name\": \"Ring\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Product Type",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/product-types/{{product_type_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "product-types",
+                "{{product_type_id}}"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Get Product Type"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/product-types/{{product_type_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "product-types",
+                    "{{product_type_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Get Product Type"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"RNG\",\n  \"name\": \"Ring\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Product Type",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/product-types/{{product_type_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "product-types",
+                "{{product_type_id}}"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Product Type",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"RNG\",\n  \"name\": \"Ring Plus\",\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/product-types/{{product_type_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "product-types",
+                    "{{product_type_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Product Type",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"RNG\",\n  \"name\": \"Ring Plus\",\n  \"is_active\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"RNG\",\n  \"name\": \"Ring Plus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Deactivate Product Type",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/product-types/{{product_type_id}}/deactivate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "product-types",
+                "{{product_type_id}}",
+                "deactivate"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Deactivate Product Type"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/product-types/{{product_type_id}}/deactivate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "product-types",
+                    "{{product_type_id}}",
+                    "deactivate"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Deactivate Product Type"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": false,\n  \"code\": \"RNG\",\n  \"name\": \"Ring\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Masters / Categories",
+      "item": [
+        {
+          "name": "Add Category",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/categories/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "categories",
+                ""
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Add Category",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"FNG\",\n  \"name\": \"Finger Rings\",\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/categories/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "categories",
+                    ""
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Add Category",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"FNG\",\n  \"name\": \"Finger Rings\",\n  \"is_active\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"FNG\",\n  \"name\": \"Finger Rings\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Categories",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/categories/?active_only=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "categories",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "active_only",
+                  "value": "true",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [],
+            "description": "List Categories"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/categories/?active_only=true",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "categories",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "active_only",
+                      "value": "true",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "description": "List Categories"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 1,\n    \"is_active\": true,\n    \"code\": \"FNG\",\n    \"name\": \"Finger Rings\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Category",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/categories/{{category_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "categories",
+                "{{category_id}}"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Get Category"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/categories/{{category_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "categories",
+                    "{{category_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Get Category"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"FNG\",\n  \"name\": \"Finger Rings\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Edit Category",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/categories/{{category_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "categories",
+                "{{category_id}}"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Edit Category",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"FNG\",\n  \"name\": \"Finger Rings Plus\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/categories/{{category_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "categories",
+                    "{{category_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Edit Category",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"FNG\",\n  \"name\": \"Finger Rings Plus\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"FNG\",\n  \"name\": \"Finger Rings Plus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Change Category Status",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/categories/{{category_id}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "categories",
+                "{{category_id}}",
+                "status"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Change Category Status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/categories/{{category_id}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "categories",
+                    "{{category_id}}",
+                    "status"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Change Category Status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"is_active\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": false,\n  \"code\": \"FNG\",\n  \"name\": \"Finger Rings\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Masters / Subcategories",
+      "item": [
+        {
+          "name": "Create Subcategory",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/subcategories/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "subcategories",
+                ""
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Create Subcategory",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category_id\": {{category_id}},\n  \"code\": \"SOL\",\n  \"name\": \"Solitaire\",\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/subcategories/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "subcategories",
+                    ""
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Create Subcategory",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"category_id\": {{category_id}},\n  \"code\": \"SOL\",\n  \"name\": \"Solitaire\",\n  \"is_active\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"category_id\": 1,\n  \"code\": \"SOL\",\n  \"name\": \"Solitaire\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Subcategories",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/subcategories/?active_only=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "subcategories",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "category_id",
+                  "value": "{{category_id}}",
+                  "disabled": true
+                },
+                {
+                  "key": "active_only",
+                  "value": "true",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [],
+            "description": "Get Subcategories"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/subcategories/?active_only=true",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "subcategories",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "category_id",
+                      "value": "{{category_id}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "active_only",
+                      "value": "true",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "description": "Get Subcategories"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 1,\n    \"is_active\": true,\n    \"category_id\": 1,\n    \"code\": \"SOL\",\n    \"name\": \"Solitaire\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Subcategory",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/subcategories/{{subcategory_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "subcategories",
+                "{{subcategory_id}}"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Get Subcategory"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/subcategories/{{subcategory_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "subcategories",
+                    "{{subcategory_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Get Subcategory"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"category_id\": 1,\n  \"code\": \"SOL\",\n  \"name\": \"Solitaire\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Subcategory",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/subcategories/{{subcategory_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "subcategories",
+                "{{subcategory_id}}"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Subcategory",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"SOL\",\n  \"name\": \"Solitaire Plus\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/subcategories/{{subcategory_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "subcategories",
+                    "{{subcategory_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Subcategory",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"SOL\",\n  \"name\": \"Solitaire Plus\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"category_id\": 1,\n  \"code\": \"SOL\",\n  \"name\": \"Solitaire Plus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Subcategory Status",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/subcategories/{{subcategory_id}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "subcategories",
+                "{{subcategory_id}}",
+                "status"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Subcategory Status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/subcategories/{{subcategory_id}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "subcategories",
+                    "{{subcategory_id}}",
+                    "status"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Subcategory Status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"is_active\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": false,\n  \"category_id\": 1,\n  \"code\": \"SOL\",\n  \"name\": \"Solitaire\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Masters / Subcollections",
+      "item": [
+        {
+          "name": "Create Subcollection",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/subcollections/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "subcollections",
+                ""
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Create Subcollection",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"collection_id\": {{collection_id}},\n  \"code\": \"CLS\",\n  \"name\": \"Classic\",\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/subcollections/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "subcollections",
+                    ""
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Create Subcollection",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"collection_id\": {{collection_id}},\n  \"code\": \"CLS\",\n  \"name\": \"Classic\",\n  \"is_active\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"collection_id\": 1,\n  \"code\": \"CLS\",\n  \"name\": \"Classic\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Subcollections",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/subcollections/?active_only=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "subcollections",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "collection_id",
+                  "value": "{{collection_id}}",
+                  "disabled": true
+                },
+                {
+                  "key": "active_only",
+                  "value": "true",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [],
+            "description": "Get Subcollections"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/subcollections/?active_only=true",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "subcollections",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "collection_id",
+                      "value": "{{collection_id}}",
+                      "disabled": true
+                    },
+                    {
+                      "key": "active_only",
+                      "value": "true",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "description": "Get Subcollections"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 1,\n    \"is_active\": true,\n    \"collection_id\": 1,\n    \"code\": \"CLS\",\n    \"name\": \"Classic\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Subcollection",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/subcollections/{{subcollection_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "subcollections",
+                "{{subcollection_id}}"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Get Subcollection"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/subcollections/{{subcollection_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "subcollections",
+                    "{{subcollection_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Get Subcollection"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"collection_id\": 1,\n  \"code\": \"CLS\",\n  \"name\": \"Classic\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Subcollection",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/subcollections/{{subcollection_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "subcollections",
+                "{{subcollection_id}}"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Subcollection",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"CLS\",\n  \"name\": \"Classic Plus\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/subcollections/{{subcollection_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "subcollections",
+                    "{{subcollection_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Subcollection",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"CLS\",\n  \"name\": \"Classic Plus\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"collection_id\": 1,\n  \"code\": \"CLS\",\n  \"name\": \"Classic Plus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Subcollection Status",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/subcollections/{{subcollection_id}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "subcollections",
+                "{{subcollection_id}}",
+                "status"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Subcollection Status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/subcollections/{{subcollection_id}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "subcollections",
+                    "{{subcollection_id}}",
+                    "status"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Subcollection Status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"is_active\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": false,\n  \"collection_id\": 1,\n  \"code\": \"CLS\",\n  \"name\": \"Classic\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Masters / Carats",
+      "item": [
+        {
+          "name": "Create Carat",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/carats/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "carats",
+                ""
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Create Carat",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"K22\",\n  \"name\": \"22 Karat\",\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/carats/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "carats",
+                    ""
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Create Carat",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"K22\",\n  \"name\": \"22 Karat\",\n  \"is_active\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"K22\",\n  \"name\": \"22 Karat\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Carats",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/carats/?active_only=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "carats",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "active_only",
+                  "value": "true",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [],
+            "description": "Get Carats"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/carats/?active_only=true",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "carats",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "active_only",
+                      "value": "true",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "description": "Get Carats"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 1,\n    \"is_active\": true,\n    \"code\": \"K22\",\n    \"name\": \"22 Karat\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Carat",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/carats/{{carat_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "carats",
+                "{{carat_id}}"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Get Carat"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/carats/{{carat_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "carats",
+                    "{{carat_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Get Carat"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"K22\",\n  \"name\": \"22 Karat\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Carat",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/carats/{{carat_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "carats",
+                "{{carat_id}}"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Carat",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"K22\",\n  \"name\": \"22 Karat Plus\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/carats/{{carat_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "carats",
+                    "{{carat_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Carat",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"K22\",\n  \"name\": \"22 Karat Plus\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"K22\",\n  \"name\": \"22 Karat Plus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Carat Status",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/carats/{{carat_id}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "carats",
+                "{{carat_id}}",
+                "status"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Carat Status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/carats/{{carat_id}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "carats",
+                    "{{carat_id}}",
+                    "status"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Carat Status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"is_active\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": false,\n  \"code\": \"K22\",\n  \"name\": \"22 Karat\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Masters / Colors",
+      "item": [
+        {
+          "name": "Create Color",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/colors/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "colors",
+                ""
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Create Color",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"YL\",\n  \"name\": \"Yellow\",\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/colors/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "colors",
+                    ""
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Create Color",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"YL\",\n  \"name\": \"Yellow\",\n  \"is_active\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"YL\",\n  \"name\": \"Yellow\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Colors",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/colors/?active_only=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "colors",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "active_only",
+                  "value": "false",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [],
+            "description": "Get Colors",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/colors/?active_only=false",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "colors",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "active_only",
+                      "value": "false",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "description": "Get Colors",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 1,\n    \"is_active\": true,\n    \"code\": \"YL\",\n    \"name\": \"Yellow\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Color",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/colors/{{color_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "colors",
+                "{{color_id}}"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Get Color",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/colors/{{color_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "colors",
+                    "{{color_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Get Color",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"YL\",\n  \"name\": \"Yellow\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Color",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/colors/{{color_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "colors",
+                "{{color_id}}"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Color",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"YL\",\n  \"name\": \"Yellow Plus\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/colors/{{color_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "colors",
+                    "{{color_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Color",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"YL\",\n  \"name\": \"Yellow Plus\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"YL\",\n  \"name\": \"Yellow Plus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Color Status",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/colors/{{color_id}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "colors",
+                "{{color_id}}",
+                "status"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Color Status",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/colors/{{color_id}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "colors",
+                    "{{color_id}}",
+                    "status"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Color Status",
+                "auth": {
+                  "type": "noauth"
+                },
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"is_active\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": false,\n  \"code\": \"YL\",\n  \"name\": \"Yellow\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Masters / Sizes",
+      "item": [
+        {
+          "name": "Create Size",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/sizes/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "sizes",
+                ""
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Create Size",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"S12\",\n  \"name\": \"Size 12\",\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/sizes/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "sizes",
+                    ""
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Create Size",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"S12\",\n  \"name\": \"Size 12\",\n  \"is_active\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"S12\",\n  \"name\": \"Size 12\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Sizes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/sizes/?active_only=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "sizes",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "active_only",
+                  "value": "true",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [],
+            "description": "Get Sizes"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/sizes/?active_only=true",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "sizes",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "active_only",
+                      "value": "true",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "description": "Get Sizes"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 1,\n    \"is_active\": true,\n    \"code\": \"S12\",\n    \"name\": \"Size 12\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Size",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/sizes/{{size_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "sizes",
+                "{{size_id}}"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Get Size"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/sizes/{{size_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "sizes",
+                    "{{size_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Get Size"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"S12\",\n  \"name\": \"Size 12\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Size",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/sizes/{{size_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "sizes",
+                "{{size_id}}"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Size",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"S12\",\n  \"name\": \"Size 12 Plus\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/sizes/{{size_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "sizes",
+                    "{{size_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Size",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"S12\",\n  \"name\": \"Size 12 Plus\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"S12\",\n  \"name\": \"Size 12 Plus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Size Status",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/sizes/{{size_id}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "sizes",
+                "{{size_id}}",
+                "status"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Size Status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/sizes/{{size_id}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "sizes",
+                    "{{size_id}}",
+                    "status"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Size Status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"is_active\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": false,\n  \"code\": \"S12\",\n  \"name\": \"Size 12\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Masters / Styles",
+      "item": [
+        {
+          "name": "Create Style",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/styles/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "styles",
+                ""
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Create Style",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"VNT\",\n  \"name\": \"Vintage\",\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/styles/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "styles",
+                    ""
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Create Style",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"VNT\",\n  \"name\": \"Vintage\",\n  \"is_active\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"VNT\",\n  \"name\": \"Vintage\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Styles",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/styles/?active_only=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "styles",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "active_only",
+                  "value": "true",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [],
+            "description": "Get Styles"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/styles/?active_only=true",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "styles",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "active_only",
+                      "value": "true",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "description": "Get Styles"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 1,\n    \"is_active\": true,\n    \"code\": \"VNT\",\n    \"name\": \"Vintage\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Style",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/styles/{{style_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "styles",
+                "{{style_id}}"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Get Style"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/styles/{{style_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "styles",
+                    "{{style_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Get Style"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"VNT\",\n  \"name\": \"Vintage\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Style",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/styles/{{style_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "styles",
+                "{{style_id}}"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Style",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"VNT\",\n  \"name\": \"Vintage Plus\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/styles/{{style_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "styles",
+                    "{{style_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Style",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"VNT\",\n  \"name\": \"Vintage Plus\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"VNT\",\n  \"name\": \"Vintage Plus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Style Status",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/styles/{{style_id}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "styles",
+                "{{style_id}}",
+                "status"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Style Status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/styles/{{style_id}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "styles",
+                    "{{style_id}}",
+                    "status"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Style Status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"is_active\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": false,\n  \"code\": \"VNT\",\n  \"name\": \"Vintage\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Masters / Genders",
+      "item": [
+        {
+          "name": "Create Gender",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/genders/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "genders",
+                ""
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Create Gender",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"UNI\",\n  \"name\": \"Unisex\",\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/genders/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "genders",
+                    ""
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Create Gender",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"UNI\",\n  \"name\": \"Unisex\",\n  \"is_active\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"UNI\",\n  \"name\": \"Unisex\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Genders",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/genders/?active_only=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "genders",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "active_only",
+                  "value": "true",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [],
+            "description": "Get Genders"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/genders/?active_only=true",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "genders",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "active_only",
+                      "value": "true",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "description": "Get Genders"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 1,\n    \"is_active\": true,\n    \"code\": \"UNI\",\n    \"name\": \"Unisex\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Gender",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/genders/{{gender_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "genders",
+                "{{gender_id}}"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Get Gender"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/genders/{{gender_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "genders",
+                    "{{gender_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Get Gender"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"UNI\",\n  \"name\": \"Unisex\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Gender",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/genders/{{gender_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "genders",
+                "{{gender_id}}"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Gender",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"UNI\",\n  \"name\": \"Unisex Plus\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/genders/{{gender_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "genders",
+                    "{{gender_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Gender",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"UNI\",\n  \"name\": \"Unisex Plus\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"UNI\",\n  \"name\": \"Unisex Plus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Gender Status",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/genders/{{gender_id}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "genders",
+                "{{gender_id}}",
+                "status"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Gender Status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/genders/{{gender_id}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "genders",
+                    "{{gender_id}}",
+                    "status"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Gender Status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"is_active\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": false,\n  \"code\": \"UNI\",\n  \"name\": \"Unisex\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Masters / Uoms",
+      "item": [
+        {
+          "name": "Create Uom",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/uoms/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "uoms",
+                ""
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Create Uom",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"PCS\",\n  \"name\": \"Pieces\",\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/uoms/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "uoms",
+                    ""
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Create Uom",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"PCS\",\n  \"name\": \"Pieces\",\n  \"is_active\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"PCS\",\n  \"name\": \"Pieces\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Uoms",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/uoms/?active_only=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "uoms",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "active_only",
+                  "value": "true",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [],
+            "description": "Get Uoms"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/uoms/?active_only=true",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "uoms",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "active_only",
+                      "value": "true",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "description": "Get Uoms"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 1,\n    \"is_active\": true,\n    \"code\": \"PCS\",\n    \"name\": \"Pieces\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Uom",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/uoms/{{uom_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "uoms",
+                "{{uom_id}}"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Get Uom"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/uoms/{{uom_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "uoms",
+                    "{{uom_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Get Uom"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"PCS\",\n  \"name\": \"Pieces\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Uom",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/uoms/{{uom_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "uoms",
+                "{{uom_id}}"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Uom",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"PCS\",\n  \"name\": \"Pieces Plus\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/uoms/{{uom_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "uoms",
+                    "{{uom_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Uom",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"PCS\",\n  \"name\": \"Pieces Plus\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"PCS\",\n  \"name\": \"Pieces Plus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Uom Status",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/uoms/{{uom_id}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "uoms",
+                "{{uom_id}}",
+                "status"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Uom Status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/uoms/{{uom_id}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "uoms",
+                    "{{uom_id}}",
+                    "status"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Uom Status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"is_active\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": false,\n  \"code\": \"PCS\",\n  \"name\": \"Pieces\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Masters / Collections",
+      "item": [
+        {
+          "name": "Create Collection",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/collections/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "collections",
+                ""
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Create Collection",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"BRD\",\n  \"name\": \"Bridal\",\n  \"is_active\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/collections/",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "collections",
+                    ""
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Create Collection",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"BRD\",\n  \"name\": \"Bridal\",\n  \"is_active\": true\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"BRD\",\n  \"name\": \"Bridal\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Collections",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/collections/?active_only=false",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "collections",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "active_only",
+                  "value": "false",
+                  "disabled": false
+                }
+              ]
+            },
+            "header": [],
+            "description": "Get Collections"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/collections/?active_only=false",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "collections",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "active_only",
+                      "value": "false",
+                      "disabled": false
+                    }
+                  ]
+                },
+                "header": [],
+                "description": "Get Collections"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"id\": 1,\n    \"is_active\": true,\n    \"code\": \"BRD\",\n    \"name\": \"Bridal\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Get Collection",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/collections/{{collection_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "collections",
+                "{{collection_id}}"
+              ],
+              "query": []
+            },
+            "header": [],
+            "description": "Get Collection"
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/collections/{{collection_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "collections",
+                    "{{collection_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [],
+                "description": "Get Collection"
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"BRD\",\n  \"name\": \"Bridal\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Collection",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/collections/{{collection_id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "collections",
+                "{{collection_id}}"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Collection",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"BRD\",\n  \"name\": \"Bridal Plus\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/collections/{{collection_id}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "collections",
+                    "{{collection_id}}"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Collection",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"code\": \"BRD\",\n  \"name\": \"Bridal Plus\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": true,\n  \"code\": \"BRD\",\n  \"name\": \"Bridal Plus\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Collection Status",
+          "request": {
+            "method": "PATCH",
+            "url": {
+              "raw": "{{baseUrl}}/api/masters/collections/{{collection_id}}/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "masters",
+                "collections",
+                "{{collection_id}}",
+                "status"
+              ],
+              "query": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "description": "Update Collection Status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"is_active\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Sample success",
+              "originalRequest": {
+                "method": "PATCH",
+                "url": {
+                  "raw": "{{baseUrl}}/api/masters/collections/{{collection_id}}/status",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "masters",
+                    "collections",
+                    "{{collection_id}}",
+                    "status"
+                  ],
+                  "query": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "description": "Update Collection Status",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"is_active\": false\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": 1,\n  \"is_active\": false,\n  \"code\": \"BRD\",\n  \"name\": \"Bridal\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

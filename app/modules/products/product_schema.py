@@ -1,7 +1,7 @@
 
 from decimal import Decimal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AliasPath, BaseModel, ConfigDict, Field
 
 
 # --------------------------------------------------
@@ -77,6 +77,11 @@ class ProductCreate(BaseModel):
 # --------------------------------------------------
 
 class ProductVariantResponse(BaseModel):
+    carat_name: str | None = Field(default=None, validation_alias=AliasPath("carat", "name"))
+    size_name: str | None = Field(default=None, validation_alias=AliasPath("size", "name"))
+    color_name: str | None = Field(default=None, validation_alias=AliasPath("color", "name"))
+    style_name: str | None = Field(default=None, validation_alias=AliasPath("style", "name"))
+    model_config = ConfigDict(from_attributes=True, populate_by_name=True)
 
     id: int
     product_id: int
@@ -89,7 +94,6 @@ class ProductVariantResponse(BaseModel):
     gross_weight: Decimal
     net_weight: Decimal
 
-    model_config = ConfigDict(from_attributes=True)
 
 
 # --------------------------------------------------
@@ -97,6 +101,10 @@ class ProductVariantResponse(BaseModel):
 # --------------------------------------------------
 
 class ProductResponse(BaseModel):
+    category_name: str | None = Field(default=None, validation_alias=AliasPath("category", "name"))
+    subcategory_name: str | None = Field(default=None, validation_alias=AliasPath("subcategory", "name"))
+    metal_name: str | None = Field(default=None, validation_alias=AliasPath("metal", "name"))
+    model_config = ConfigDict(from_attributes=True, populate_by_name=True)
 
     id: int
     product_id: str
@@ -133,7 +141,6 @@ class ProductResponse(BaseModel):
     # Variants
     variants: list[ProductVariantResponse]
 
-    model_config = ConfigDict(from_attributes=True)
 
 from pydantic import BaseModel, ConfigDict
 from decimal import Decimal

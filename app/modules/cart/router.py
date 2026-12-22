@@ -98,11 +98,13 @@ def update_item(
 )
 def delete_item(
     cart_item_id: int,
+    save_for_later: bool = False,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
 
     return service.delete_cart_item(
+        save_for_later=save_for_later,
         db=db,
         user=current_user,
         cart_item_id=cart_item_id,

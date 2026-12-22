@@ -60,6 +60,7 @@ class CartResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 class CartItemCreate(BaseModel):
+    from_wishlist: bool = False
     variant_id: int = Field(gt=0)
     quantity: int = Field(default=1, gt=0)
     remarks: str | None = Field(default=None, max_length=500)

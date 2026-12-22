@@ -93,6 +93,8 @@ class Subcategory(Base):
     )
 
     __table_args__ = (
+        # Referenced by the composite product category/subcategory foreign key.
+        UniqueConstraint("category_id", "id", name="uq_subcategories_category_id_id"),
         UniqueConstraint(
             "category_id",
             "code",

@@ -20,6 +20,7 @@ from app.modules.master.style_router import router as style_router
 from app.modules.master.gender_router import router as gender_router
 from app.modules.master.uom_router import router as uom_router
 from app.modules.users.auth_router import router as auth_router
+from app.modules.wishlist.router import router as wishlist_router
 from app.modules.cart.router import router as cart_router
 
 from app.modules.users.routers import router as users_router
@@ -51,6 +52,8 @@ app.include_router(users_router)
 app.include_router(auth_router)
 app.include_router(collection_router)
 app.include_router(cart_router)
+app.include_router(cart_router, prefix="/api")
+app.include_router(wishlist_router)
 
 @app.get("/")
 def home():

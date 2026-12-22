@@ -4,6 +4,8 @@ from pathlib import Path
 import firebase_admin
 from firebase_admin import credentials
 
+from app.core.config import settings
+
 
 # Project root directory
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -25,6 +27,12 @@ def initialize_firebase():
 
     except ValueError:
         if not FIREBASE_CREDENTIALS.exists():
+            if settings.FIREBASE_USE_DEFAULT_CREDENTIALS:
+                options = (
+                    {"projectId": settings.GOOGLE_CLOUD_PROJECT}
+                    if settings.GOOGLE_CLOUD_PROJECT else None
+                )
+                return firebase_admin.initialize_app(options=options)
             raise FileNotFoundError(
                 f"Firebase credentials not found: "
                 f"{FIREBASE_CREDENTIALS}"

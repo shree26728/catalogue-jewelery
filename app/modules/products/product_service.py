@@ -2,7 +2,7 @@
 from fastapi import HTTPException
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session, selectinload
+from sqlalchemy.orm import Session, selectinload, joinedload
 import math
 
 from sqlalchemy import select, func
@@ -450,6 +450,20 @@ def create_product(db: Session, data: ProductCreate):
 # GET PRODUCT CATALOGUE
 # --------------------------------------------------
 
+def catalogue_options():
+    return (
+        joinedload(Product.category),
+        joinedload(Product.subcategory),
+        joinedload(Product.metal),
+        selectinload(Product.variants).options(
+            joinedload(ProductVariant.carat),
+            joinedload(ProductVariant.size),
+            joinedload(ProductVariant.color),
+            joinedload(ProductVariant.style),
+        ),
+    )
+
+
 def get_products(
     db: Session,
     skip: int = 0,
@@ -458,7 +472,7 @@ def get_products(
 
     statement = (
         select(Product)
-        .options(selectinload(Product.variants))
+        .options(*catalogue_options())
         .where(Product.is_active.is_(True))
         .order_by(Product.id.desc())
         .offset(skip)
@@ -479,7 +493,7 @@ def get_product_by_id(
 
     statement = (
         select(Product)
-        .options(selectinload(Product.variants))
+        .options(*catalogue_options())
         .where(
             Product.id == product_db_id,
             Product.is_active.is_(True),

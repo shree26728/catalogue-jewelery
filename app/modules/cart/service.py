@@ -6,6 +6,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
 from app.modules.cart.models import Cart, CartItem
+from app.modules.wishlist.service import save_product, unsave_product
 from app.modules.cart.schema import (
     CartItemCreate,
     CartItemUpdate,
@@ -193,6 +194,9 @@ def add_cart_item(
 
         db.execute(statement)
 
+        if data.from_wishlist:
+            unsave_product(db, user.id, variant.product_id)
+
         # 4. Update cart timestamp.
         touch_cart(db, cart.id)
 
@@ -334,6 +338,7 @@ def delete_cart_item(
     db: Session,
     user: User,
     cart_item_id: int,
+    save_for_later: bool = False,
 ):
 
     try:
@@ -352,6 +357,9 @@ def delete_cart_item(
                 status_code=404,
                 detail="Cart item not found",
             )
+
+        if save_for_later:
+            save_product(db, user.id, item.variant.product_id)
 
         # Save cart ID before deleting the item.
         cart_id = item.cart_id

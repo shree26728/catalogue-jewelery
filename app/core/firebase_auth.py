@@ -4,6 +4,7 @@ from typing import Any
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
+from google.auth.exceptions import DefaultCredentialsError
 from firebase_admin import auth
 from firebase_admin.exceptions import FirebaseError
 
@@ -58,6 +59,12 @@ def get_current_firebase_user(
             detail="Invalid or expired authentication token",
             headers={"WWW-Authenticate": "Bearer"},
         )
+
+    except DefaultCredentialsError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Firebase Admin credentials are not configured on the server.",
+        ) from exc
 
     except FirebaseError:
         raise HTTPException(

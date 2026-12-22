@@ -38,14 +38,14 @@ class EmployeeRejectionRequest(BaseModel):
 class ShopRegistrationRequest(BaseModel):
     full_name: str = Field(min_length=2, max_length=150)
     email: str = Field(min_length=5, max_length=255)
-    mobile_number: str = Field(min_length=10, max_length=20)
+    mobile_number: str = Field(min_length=10, max_length=20, pattern=r"^\+?[0-9]+$")
     shop_name: str = Field(min_length=2, max_length=200)
 
 
 class EmployeeRegistrationRequest(BaseModel):
     full_name: str = Field(min_length=2, max_length=150)
     email: str = Field(min_length=5, max_length=255)
-    mobile_number: str = Field(min_length=10, max_length=20)
+    mobile_number: str = Field(min_length=10, max_length=20, pattern=r"^\+?[0-9]+$")
     shop_code: str = Field(min_length=5, max_length=20)
 
 
@@ -83,30 +83,16 @@ def register_shop(
             detail="Please verify your email address before registration"
         )
 
-    # Step 3: Verify phone number
-    if not firebase_user.phone_number:
-        raise HTTPException(
-            status_code=403,
-            detail="Please link and verify your mobile number in Firebase"
-        )
-
-    # Step 4: Compare Firebase details with registration details
+    # Only email is verified. The mobile number is contact information.
     submitted_email = request.email.strip().lower()
     firebase_email = (firebase_user.email or "").strip().lower()
 
     submitted_mobile = request.mobile_number.strip()
-    firebase_mobile = firebase_user.phone_number.strip()
 
     if submitted_email != firebase_email:
         raise HTTPException(
             status_code=400,
             detail="Registration email does not match Firebase account"
-        )
-
-    if submitted_mobile != firebase_mobile:
-        raise HTTPException(
-            status_code=400,
-            detail="Registration mobile number does not match Firebase account"
         )
 
     # Step 5: Check whether this Firebase account is already registered
@@ -168,7 +154,7 @@ def register_shop(
             role="SHOP_ADMIN",
             approval_status="PENDING",
             email_verified_at=current_time,
-            mobile_verified_at=current_time
+            mobile_verified_at=None
         )
 
         db.add(new_user)
@@ -472,30 +458,16 @@ def register_employee(
             detail="Please verify your email before registration"
         )
 
-    # Step 3: Verify mobile number is linked to Firebase account
-    if not firebase_user.phone_number:
-        raise HTTPException(
-            status_code=403,
-            detail="Please link and verify your mobile number in Firebase"
-        )
-
-    # Step 4: Compare submitted details with Firebase
+    # Only email is verified. The mobile number is contact information.
     submitted_email = request.email.strip().lower()
     firebase_email = (firebase_user.email or "").strip().lower()
 
     submitted_mobile = request.mobile_number.strip()
-    firebase_mobile = firebase_user.phone_number.strip()
 
     if submitted_email != firebase_email:
         raise HTTPException(
             status_code=400,
             detail="Registration email does not match Firebase account"
-        )
-
-    if submitted_mobile != firebase_mobile:
-        raise HTTPException(
-            status_code=400,
-            detail="Registration mobile number does not match Firebase account"
         )
 
     # Step 5: Validate Shop Code and shop approval
@@ -566,7 +538,7 @@ def register_employee(
             role="STAFF",
             approval_status="PENDING",
             email_verified_at=current_time,
-            mobile_verified_at=current_time
+            mobile_verified_at=None
         )
 
         db.add(new_employee)

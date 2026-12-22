@@ -25,6 +25,7 @@ from app.modules.products import product_variant as product_variant_models
 
 # Cart models
 from app.modules.cart import models as cart_models
+from app.modules.wishlist import models as wishlist_models
 
 
 # --------------------------------------------------
