@@ -27,6 +27,9 @@ from app.modules.products import product_variant as product_variant_models
 from app.modules.cart import models as cart_models
 from app.modules.wishlist import models as wishlist_models
 
+# Order models
+from app.modules.orders import models as order_models
+
 
 # --------------------------------------------------
 # Alembic configuration
@@ -90,3 +93,4 @@ if context.is_offline_mode():
     run_migrations_offline()
 else:
     run_migrations_online()
+
