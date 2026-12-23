@@ -83,11 +83,15 @@ def register_shop(
             detail="Please verify your email address before registration"
         )
 
-    # Only email is verified. The mobile number is contact information.
     submitted_email = request.email.strip().lower()
     firebase_email = (firebase_user.email or "").strip().lower()
 
     submitted_mobile = request.mobile_number.strip()
+    if not firebase_user.phone_number or firebase_user.phone_number != submitted_mobile:
+        raise HTTPException(
+            status_code=403,
+            detail="Verify this mobile number with Firebase before registration",
+        )
 
     if submitted_email != firebase_email:
         raise HTTPException(
@@ -458,11 +462,15 @@ def register_employee(
             detail="Please verify your email before registration"
         )
 
-    # Only email is verified. The mobile number is contact information.
     submitted_email = request.email.strip().lower()
     firebase_email = (firebase_user.email or "").strip().lower()
 
     submitted_mobile = request.mobile_number.strip()
+    if not firebase_user.phone_number or firebase_user.phone_number != submitted_mobile:
+        raise HTTPException(
+            status_code=403,
+            detail="Verify this mobile number with Firebase before registration",
+        )
 
     if submitted_email != firebase_email:
         raise HTTPException(
